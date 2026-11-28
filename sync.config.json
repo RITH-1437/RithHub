@@ -1,0 +1,5 @@
+{
+  "root": "..",
+  "githubUser": "RITH-1437",
+  "ignore": ["twintech/TwinTech/docker"]
+}

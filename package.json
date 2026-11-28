@@ -1,0 +1,16 @@
+{
+  "name": "rithhub-dashboard",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Control center for all RithHub projects. Plain static site: HTML + CSS + JS + projects.json.",
+  "type": "module",
+  "scripts": {
+    "sync": "node scripts/sync.mjs",
+    "sync:offline": "node scripts/sync.mjs --offline",
+    "shots": "node scripts/screenshots.mjs",
+    "dev": "node scripts/serve.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
