@@ -21,7 +21,9 @@ const args = process.argv.slice(2);
 const ALL = args.includes('--all');
 const only = args.filter((a) => !a.startsWith('--'));
 // --wait=20000 gives slow sites (intro animations) more time before the shot; default 9s
-const WAIT = Number(args.find((a) => a.startsWith('--wait='))?.split('=')[1] ?? 9000);
+const rawWait = args.find((a) => a.startsWith('--wait='))?.split('=')[1];
+const parsedWait = rawWait !== undefined ? Number(rawWait) : 9000;
+const WAIT = Number.isFinite(parsedWait) && parsedWait >= 0 ? parsedWait : 9000;
 
 const BROWSERS = [
   process.env.CHROME_PATH,
@@ -37,6 +39,16 @@ const BROWSERS = [
 const browser = BROWSERS.find((p) => fs.existsSync(p));
 if (!browser) { console.error('No Chrome/Edge found. Set CHROME_PATH to your browser executable.'); process.exit(1); }
 
+function isValidTargetUrl(target) {
+  if (typeof target !== 'string' || !target || target.startsWith('-')) return false;
+  try {
+    const u = new URL(target);
+    return u.protocol === 'http:' || u.protocol === 'https:';
+  } catch {
+    return false;
+  }
+}
+
 function shoot(url, out) {
   const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'rithhub-shot-'));
   return new Promise((resolve) => {
@@ -44,8 +56,9 @@ function shoot(url, out) {
       '--headless=new', '--disable-gpu', '--hide-scrollbars', '--mute-audio', '--no-first-run', '--no-default-browser-check',
       `--user-data-dir=${profile}`, '--window-size=1280,800', '--force-device-scale-factor=0.5',
       `--virtual-time-budget=${WAIT}`, `--screenshot=${out}`, url,
-    ], { timeout: 60000 + WAIT }, () => {
-      fs.rmSync(profile, { recursive: true, force: true });
+    ], { timeout: 60000 + WAIT }, (err) => {
+      if (err) console.warn(`  ! browser error (${url}): ${err.message}`);
+      try { fs.rmSync(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 }); } catch { /* ignore cleanup error */ }
       resolve(fs.existsSync(out) && fs.statSync(out).size > 2000);
     });
   });
@@ -57,11 +70,22 @@ const todo = data.projects.filter((p) => p.live && !p.hidden && (only.length ? o
 console.log(`Using ${path.basename(browser)} — ${todo.length} screenshot(s)`);
 
 for (const p of todo) {
+  const target = p.shotUrl || p.live; // shotUrl: optional page to capture instead of live
+  if (!isValidTargetUrl(target)) {
+    console.log(`  ✘ ${p.name}  invalid URL: ${target}`);
+    continue;
+  }
   const rel = `thumbnails/${p.id}.png`;
-  const ok = await shoot(p.shotUrl || p.live, path.join(DASH, rel)); // shotUrl: optional page to capture instead of live
-  console.log(`  ${ok ? '✔' : '✘'} ${p.name}  ${p.live}`);
-  if (ok) p.thumbnail = rel;
-  else fs.rmSync(path.join(DASH, rel), { force: true }); // drop blank/failed captures
+  const out = path.join(DASH, rel);
+  const tmpOut = `${out}.tmp.png`;
+  const ok = await shoot(target, tmpOut);
+  console.log(`  ${ok ? '✔' : '✘'} ${p.name}  ${target}`);
+  if (ok) {
+    fs.renameSync(tmpOut, out);
+    p.thumbnail = rel;
+  } else {
+    fs.rmSync(tmpOut, { force: true }); // drop failed capture while preserving any existing thumbnail
+  }
 }
 fs.writeFileSync(FILE, JSON.stringify(data, null, 2) + '\n');
 console.log('✔ projects.json updated');

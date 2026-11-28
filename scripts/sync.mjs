@@ -119,7 +119,8 @@ function detect(dir) {
   if (has('framer-motion')) tech.add('Framer Motion');
   if (has('tailwindcss')) tech.add('Tailwind');
   if (has('typescript')) tech.add('TypeScript');
-  if (has('chess.js') || readText(path.join(dir, 'README.md')).includes('chess.js')) tech.add('chess.js');
+  const readmeFile = ls(dir).find((n) => /^readme(\.md)?$/i.test(n));
+  if (has('chess.js') || (readmeFile && readText(path.join(dir, readmeFile)).includes('chess.js'))) tech.add('chess.js');
 
   const hasDocker = exists(path.join(dir, 'Dockerfile')) || exists(path.join(dir, 'docker-compose.yml')) || exists(path.join(dir, 'docker'));
   if (hasDocker) tech.add('Docker');
@@ -154,7 +155,7 @@ function readmeInfo(dir) {
     const line = raw.trim();
     if (line.startsWith('```')) { inCode = !inCode; continue; }
     if (inCode || !line || /^(#|<|!\[|\[!\[|>|\||-{3,}|[-*] |\d+\. )/.test(line)) continue;
-    if (/bootstrapped with|create-next-app|^todo|:$/i.test(line)) continue;
+    if (/bootstrapped with|create-next-app|^todo[\s:]|:$/i.test(line)) continue;
     const clean = line.replace(/\*\*|__|`/g, '').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
     if (clean.length >= 30) { description = clean; break; }
   }
@@ -217,15 +218,29 @@ async function githubRepoLive(owner, repo) {
       });
       if (res.status === 404) return { missing: true };
       if (res.status === 403 || res.status === 429) return { error: `rate limited (${res.status}) – set GITHUB_TOKEN` };
-      if (!res.ok) { last = `HTTP ${res.status}`; continue; }
-      return await res.json();
+      if (!res.ok) { last = `HTTP ${res.status}`; }
+      else return await res.json();
     } catch (e) { last = e.cause?.code ?? e.message; }
-    await new Promise((r) => setTimeout(r, 1000 * attempt));
+    if (attempt < 3) await new Promise((r) => setTimeout(r, 1000 * attempt));
   }
   return { error: last };
 }
 
+function isSafeHttpUrl(raw) {
+  let u;
+  try { u = new URL(raw); } catch { return false; }
+  if (u.protocol !== 'http:' && u.protocol !== 'https:') return false;
+  const host = u.hostname.toLowerCase().replace(/\.+$/, '');
+  if (!host) return false;
+  if (host === 'localhost' || host.endsWith('.localhost') || host === '0.0.0.0' || host === '[::1]' || host === '[::]') return false;
+  if (host.endsWith('.local') || host.endsWith('.internal')) return false;
+  if (/^(127\.|10\.|169\.254\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)/.test(host)) return false;
+  if (host.startsWith('[') && (host.includes('::ffff:127.') || host.includes('::ffff:10.') || host.includes('::ffff:169.254.') || host.includes('::ffff:192.168.') || /^\[::ffff:172\.(1[6-9]|2\d|3[01])\./.test(host))) return false;
+  return true;
+}
+
 async function isUp(url) {
+  if (!isSafeHttpUrl(url)) return false;
   for (const method of ['HEAD', 'GET']) {
     try {
       const res = await fetch(url, { method, redirect: 'follow', signal: AbortSignal.timeout(12000), headers: { 'User-Agent': 'Mozilla/5.0 rithhub-dashboard-sync' } });
@@ -270,7 +285,8 @@ async function build(dir, prev) {
   // README links only count if they look like *this* project (READMEs often link to sibling projects).
   const tokens = new Set([repoName, path.basename(dir)].flatMap((s) => s.toLowerCase().split(/[^a-z0-9]+/)).filter((t) => t.length >= 3));
   for (const url of readme.urls) {
-    const u = new URL(url);
+    let u;
+    try { u = new URL(url); } catch { continue; }
     const own = u.hostname.endsWith('.github.io')
       ? u.pathname.split('/')[1]?.toLowerCase() === repoName.toLowerCase()
       : u.hostname.split('.')[0].split('-').some((t) => tokens.has(t));
@@ -282,6 +298,7 @@ async function build(dir, prev) {
   if (!OFFLINE) {
     live = '';
     for (const url of [...new Set(candidates.map((u) => u.trim()).filter(Boolean))]) {
+      if (!isSafeHttpUrl(url)) continue;
       if (await isUp(url)) { live = url; break; }
     }
   }
@@ -312,6 +329,7 @@ async function build(dir, prev) {
   for (const key of pinned) if (prev && key in prev) out[key] = prev[key];
   if (prev?.hidden) out.hidden = true;
   if (prev?.order !== undefined) out.order = prev.order;
+  if (prev?.shotUrl) out.shotUrl = prev.shotUrl;
   if (pinned.size) out.pinned = [...pinned];
   return out;
 }
@@ -331,13 +349,24 @@ async function main() {
       const rel = path.relative(ROOT, dir).split(path.sep).join('/');
       const prev = prevById.get(slug(rel));
       // Hard limit per project so one hung network call can never stall the whole sync.
-      const p = await Promise.race([
-        build(dir, prev),
-        new Promise((r) => setTimeout(() => r(null), 90000)),
-      ]);
+      let timer;
+      let p;
+      try {
+        p = await Promise.race([
+          build(dir, prev),
+          new Promise((r) => { timer = setTimeout(() => r(null), 90000); }),
+        ]);
+      } finally {
+        clearTimeout(timer);
+      }
       if (!p) {
         console.warn(`  ! ${rel}: timed out, keeping previous data`);
-        if (prev) projects.push({ ...prev, repoKey: prev.github ? prev.github.toLowerCase().replace("https://github.com/", "") : `folder:${prev.id}` });
+        if (prev) {
+          const repoKey = prev.github
+            ? prev.github.replace(/^https?:\/\/github\.com\//i, '').replace(/\.git$/i, '').replace(/\/+$/, '').toLowerCase()
+            : `folder:${prev.id}`;
+          projects.push({ ...prev, repoKey });
+        }
         continue;
       }
       projects.push(p);
@@ -364,7 +393,7 @@ async function main() {
     if (removed.length) console.log(`- Gone from disk (removed): ${removed.join(', ')}`);
   }
 
-  if (!OFFLINE) saveCache();
+  if (!OFFLINE && !DRY) saveCache();
   const data = { generated: new Date().toISOString(), githubUser: USER, projects };
   if (DRY) { console.log(JSON.stringify(data, null, 2)); return; }
   fs.writeFileSync(OUT, JSON.stringify(data, null, 2) + '\n');
