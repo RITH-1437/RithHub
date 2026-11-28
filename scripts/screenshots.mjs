@@ -61,6 +61,7 @@ for (const p of todo) {
   const ok = await shoot(p.shotUrl || p.live, path.join(DASH, rel)); // shotUrl: optional page to capture instead of live
   console.log(`  ${ok ? '✔' : '✘'} ${p.name}  ${p.live}`);
   if (ok) p.thumbnail = rel;
+  else fs.rmSync(path.join(DASH, rel), { force: true }); // drop blank/failed captures
 }
 fs.writeFileSync(FILE, JSON.stringify(data, null, 2) + '\n');
 console.log('✔ projects.json updated');
