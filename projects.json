@@ -1,7 +1,25 @@
 {
-  "generated": "2026-11-28T14:08:06.823Z",
+  "generated": "2026-11-28T14:34:50.831Z",
   "githubUser": "RITH-1437",
   "projects": [
+    {
+      "id": "rithhub-dashboard",
+      "folder": "rithhub-dashboard",
+      "name": "RithHub Dashboard",
+      "description": "This site: a control center for all my projects, generated from my local RithHub folder with npm run sync.",
+      "type": "Static",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript"
+      ],
+      "github": "https://github.com/RITH-1437/RithHub",
+      "live": "https://rith-1437.github.io/RithHub/",
+      "status": "Live",
+      "thumbnail": "thumbnails/rithhub-dashboard.png",
+      "updated": "2026-11-28T21:15:28+07:00",
+      "private": false
+    },
     {
       "id": "userinfobot",
       "folder": "UserInfoBot",
@@ -171,8 +189,8 @@
       "private": false
     },
     {
-      "id": "protfolio-professional-done",
-      "folder": "protfolio_professional_done",
+      "id": "portfolio",
+      "folder": "portfolio",
       "name": "Portfolio",
       "description": "My personal portfolio: projects, case studies, CV and cover letter, in English and Khmer.",
       "type": "Static",
@@ -184,7 +202,7 @@
       "github": "https://github.com/RITH-1437/portfolio",
       "live": "https://rin-nairith.vercel.app",
       "status": "Live",
-      "thumbnail": "thumbnails/protfolio-professional-done.png",
+      "thumbnail": "thumbnails/portfolio.png",
       "updated": "2026-11-25T13:22:46+07:00",
       "private": false
     },
@@ -246,8 +264,7 @@
       "status": "Live",
       "thumbnail": "thumbnails/motion-lab.png",
       "updated": "2026-11-12T17:14:05+07:00",
-      "private": false,
-      "shotUrl": "https://motion-lab-lyart.vercel.app/explore"
+      "private": false
     },
     {
       "id": "educore",
@@ -282,9 +299,9 @@
         "JavaScript"
       ],
       "github": "https://github.com/RITH-1437/RITH-1437",
-      "live": "",
-      "status": "In progress",
-      "thumbnail": "",
+      "live": "https://rith-1437.github.io/RITH-1437/",
+      "status": "Live",
+      "thumbnail": "thumbnails/rith-1437.png",
       "updated": "2026-09-28T16:20:10+07:00",
       "private": false
     },
@@ -322,12 +339,12 @@
         "TypeScript",
         "Tailwind"
       ],
-      "github": "https://github.com/RITH-1437/our-little-universe",
+      "github": "",
       "live": "",
-      "status": "No deploy",
+      "status": "In progress",
       "thumbnail": "",
       "updated": "2026-09-11T14:59:17+07:00",
-      "private": false,
+      "private": true,
       "hidden": true
     },
     {
@@ -387,6 +404,25 @@
       "status": "In progress",
       "thumbnail": "",
       "updated": "2026-08-01T23:39:15+07:00",
+      "private": false
+    },
+    {
+      "id": "ccop",
+      "folder": "CCOP",
+      "name": "CCOP",
+      "description": "A web-based platform that centralizes career opportunities in Cambodia, helping students and job seekers discover, bookmark, and apply for jobs, internships…",
+      "type": "Full-stack",
+      "tech": [
+        "Laravel",
+        "Tailwind",
+        "Vite",
+        "PHP"
+      ],
+      "github": "https://github.com/RITH-1437/CCOP",
+      "live": "",
+      "status": "No deploy",
+      "thumbnail": "",
+      "updated": "2026-07-27T09:44:07+07:00",
       "private": false
     },
     {
@@ -510,7 +546,7 @@
       "id": "trip-planner-pro",
       "folder": "trip-planner-pro",
       "name": "Trip Planner Pro",
-      "description": "",
+      "description": "TODO: Document your project here",
       "type": "Frontend",
       "tech": [
         "React",
@@ -519,12 +555,12 @@
         "Tailwind",
         "Vite"
       ],
-      "github": "https://github.com/RITH-1437/trip-planner-pro",
+      "github": "",
       "live": "",
-      "status": "No deploy",
+      "status": "In progress",
       "thumbnail": "",
       "updated": "2026-03-31T15:55:55Z",
-      "private": false
+      "private": true
     },
     {
       "id": "cpu-scheduling",
@@ -564,21 +600,20 @@
       "private": false
     },
     {
-      "id": "rithhub-dashboard",
-      "folder": "rithhub-dashboard",
-      "name": "RithHub Dashboard",
-      "description": "This site: a control center for all my projects, generated from my local RithHub folder with npm run sync.",
-      "type": "Static",
+      "id": "ecommerce-project-vue",
+      "folder": "ecommerce-project-vue",
+      "name": "E-commerce Store",
+      "description": "Apple-style online store built with Vue for an ITC course, with a Spring Boot backend.",
+      "type": "Frontend",
       "tech": [
-        "HTML",
-        "CSS",
-        "JavaScript"
+        "Vue",
+        "Vite"
       ],
-      "github": "",
-      "live": "",
-      "status": "In progress",
-      "thumbnail": "",
-      "updated": null,
+      "github": "https://github.com/RITH-1437/ecommerce-project-vue",
+      "live": "https://ecommerce-project-vue.vercel.app",
+      "status": "Live",
+      "thumbnail": "thumbnails/ecommerce-project-vue.png",
+      "updated": "2025-12-05T05:58:32+07:00",
       "private": false
     }
   ]

@@ -329,7 +329,17 @@ async function main() {
     while (queue.length) {
       const dir = queue.shift();
       const rel = path.relative(ROOT, dir).split(path.sep).join('/');
-      const p = await build(dir, prevById.get(slug(rel)));
+      const prev = prevById.get(slug(rel));
+      // Hard limit per project so one hung network call can never stall the whole sync.
+      const p = await Promise.race([
+        build(dir, prev),
+        new Promise((r) => setTimeout(() => r(null), 90000)),
+      ]);
+      if (!p) {
+        console.warn(`  ! ${rel}: timed out, keeping previous data`);
+        if (prev) projects.push({ ...prev, repoKey: prev.github ? prev.github.toLowerCase().replace("https://github.com/", "") : `folder:${prev.id}` });
+        continue;
+      }
       projects.push(p);
       console.log(`  ${p.status.padEnd(11)} ${p.name}${p.live ? `  → ${p.live}` : ''}`);
     }
