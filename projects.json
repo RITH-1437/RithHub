@@ -192,12 +192,12 @@
         "Tailwind",
         "Vite"
       ],
-      "github": "https://github.com/RITH-1437/trip-planner-pro",
+      "github": "",
       "live": "",
       "status": "In progress",
       "thumbnail": "",
       "updated": "2026-11-28T22:13:24+07:00",
-      "private": false,
+      "private": true,
       "hidden": true
     },
     {
@@ -266,12 +266,12 @@
         "TypeScript",
         "Tailwind"
       ],
-      "github": "https://github.com/RITH-1437/our-little-universe",
+      "github": "",
       "live": "",
       "status": "In progress",
       "thumbnail": "",
       "updated": "2026-11-28T22:13:02+07:00",
-      "private": false,
+      "private": true,
       "hidden": true
     },
     {
