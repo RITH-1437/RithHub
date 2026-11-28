@@ -154,7 +154,7 @@ function readmeInfo(dir) {
     const line = raw.trim();
     if (line.startsWith('```')) { inCode = !inCode; continue; }
     if (inCode || !line || /^(#|<|!\[|\[!\[|>|\||-{3,}|[-*] |\d+\. )/.test(line)) continue;
-    if (/bootstrapped with|create-next-app|:$/i.test(line)) continue;
+    if (/bootstrapped with|create-next-app|^todo|:$/i.test(line)) continue;
     const clean = line.replace(/\*\*|__|`/g, '').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
     if (clean.length >= 30) { description = clean; break; }
   }
