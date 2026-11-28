@@ -1,7 +1,545 @@
 {
-  "generated": "2026-11-28T14:34:50.831Z",
+  "generated": "2026-11-28T15:16:20.200Z",
   "githubUser": "RITH-1437",
   "projects": [
+    {
+      "id": "valor",
+      "folder": "valor",
+      "name": "Valor",
+      "description": "VALOR is a sophisticated, full-stack e-commerce platform specifically designed for the premium men's fashion market. This project demonstrates a production-ready mobile…",
+      "type": "Mobile",
+      "tech": [
+        "Flutter",
+        "Laravel",
+        "Tailwind",
+        "Vite",
+        "PHP",
+        "Dart"
+      ],
+      "github": "https://github.com/RITH-1437/valor",
+      "live": "",
+      "status": "In progress",
+      "thumbnail": "",
+      "updated": "2026-11-28T22:15:21+07:00",
+      "private": false
+    },
+    {
+      "id": "notesapp",
+      "folder": "NotesApp",
+      "name": "NotesApp",
+      "description": "A modern full-stack Notes application built with ASP.NET Core 8 Web API, Dapper, SQL Server, and Vue 3.",
+      "type": "Full-stack",
+      "tech": [
+        "Vue",
+        ".NET",
+        "TypeScript",
+        "Tailwind",
+        "Vite",
+        "C#"
+      ],
+      "github": "https://github.com/RITH-1437/notes-app",
+      "live": "",
+      "status": "In progress",
+      "thumbnail": "",
+      "updated": "2026-11-28T22:14:47+07:00",
+      "private": false
+    },
+    {
+      "id": "microsoft-lesson",
+      "folder": "microsoft_lesson",
+      "name": "Microsoft Office Learning",
+      "description": "An interactive, beginner-friendly course for Microsoft Word and Excel, built for administrative and office skills. It combines structured lessons, click-level tutorials…",
+      "type": "Frontend",
+      "tech": [
+        "React",
+        "Framer Motion",
+        "TypeScript",
+        "Tailwind",
+        "Vite"
+      ],
+      "github": "https://github.com/RITH-1437/microsoft-office-learning",
+      "live": "https://e-microsoft.vercel.app",
+      "status": "Live",
+      "thumbnail": "thumbnails/microsoft-lesson.png",
+      "updated": "2026-11-28T22:14:31+07:00",
+      "private": false
+    },
+    {
+      "id": "math",
+      "folder": "math",
+      "name": "High School Math",
+      "description": "High School Math is a browser-native digital textbook and interactive mathematics laboratory crafted for secondary school students, educators, and candidates preparing…",
+      "type": "Frontend",
+      "tech": [
+        "React",
+        "TypeScript",
+        "Vite"
+      ],
+      "github": "https://github.com/RITH-1437/high-school-math",
+      "live": "https://math-high-school.vercel.app/",
+      "status": "Live",
+      "thumbnail": "thumbnails/math.png",
+      "updated": "2026-11-28T22:14:22+07:00",
+      "private": false
+    },
+    {
+      "id": "prompthub",
+      "folder": "PromptHub",
+      "name": "PromptHub",
+      "description": "PromptHub is a modern, community-driven platform built with Laravel for discovering, sharing, and collaborating on high-quality AI prompts (ChatGPT, Midjourney, Claude…",
+      "type": "Full-stack",
+      "tech": [
+        "Laravel",
+        "Tailwind",
+        "Vite",
+        "PHP"
+      ],
+      "github": "https://github.com/RITH-1437/prompthub",
+      "live": "",
+      "status": "In progress",
+      "thumbnail": "",
+      "updated": "2026-11-28T22:13:52+07:00",
+      "private": false
+    },
+    {
+      "id": "trading-discipline",
+      "folder": "Trading-discipline",
+      "name": "Trading Discipline",
+      "description": "A minimal, clean trading discipline tracker for manual trading. No automation—just clarity, rules, and focus.",
+      "type": "Frontend",
+      "tech": [
+        "React",
+        "TypeScript",
+        "Tailwind",
+        "Vite",
+        "Python"
+      ],
+      "github": "https://github.com/RITH-1437/Trading-discipline",
+      "live": "https://rith-1437.github.io/Trading-discipline/",
+      "status": "Live",
+      "thumbnail": "",
+      "updated": "2026-11-28T22:13:47+07:00",
+      "private": false
+    },
+    {
+      "id": "portfolio",
+      "folder": "portfolio",
+      "name": "Portfolio",
+      "description": "My personal portfolio: projects, case studies, CV and cover letter, in English and Khmer.",
+      "type": "Static",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript"
+      ],
+      "github": "https://github.com/RITH-1437/portfolio",
+      "live": "https://rin-nairith.vercel.app",
+      "status": "Live",
+      "thumbnail": "thumbnails/portfolio.png",
+      "updated": "2026-11-28T22:13:43+07:00",
+      "private": false
+    },
+    {
+      "id": "twintech-twintech",
+      "folder": "twintech/TwinTech",
+      "name": "TwinTech",
+      "description": "A modern full-stack computer inventory, repair, and asset management platform built with React, TypeScript, Tailwind CSS, Laravel, and PostgreSQL.",
+      "type": "Full-stack",
+      "tech": [
+        "React",
+        "Laravel",
+        "TypeScript",
+        "Tailwind",
+        "Vite",
+        "PHP",
+        "Docker"
+      ],
+      "github": "https://github.com/RITH-1437/twintech",
+      "live": "",
+      "status": "In progress",
+      "thumbnail": "",
+      "updated": "2026-11-28T22:13:37+07:00",
+      "private": false
+    },
+    {
+      "id": "zero-ping",
+      "folder": "zero-ping",
+      "name": "ZeroPing",
+      "description": "A modern PHP framework built from scratch.",
+      "type": "Backend",
+      "tech": [
+        "Tailwind",
+        "PHP",
+        "Docker"
+      ],
+      "github": "https://github.com/RITH-1437/ZeroPing",
+      "live": "",
+      "status": "In progress",
+      "thumbnail": "",
+      "updated": "2026-11-28T22:13:29+07:00",
+      "private": false
+    },
+    {
+      "id": "trip-planner-pro",
+      "folder": "trip-planner-pro",
+      "name": "Trip Planner Pro",
+      "description": "TODO: Document your project here",
+      "type": "Frontend",
+      "tech": [
+        "React",
+        "Framer Motion",
+        "TypeScript",
+        "Tailwind",
+        "Vite"
+      ],
+      "github": "https://github.com/RITH-1437/trip-planner-pro",
+      "live": "",
+      "status": "In progress",
+      "thumbnail": "",
+      "updated": "2026-11-28T22:13:24+07:00",
+      "private": false,
+      "hidden": true
+    },
+    {
+      "id": "todoapp",
+      "folder": "TodoApp",
+      "name": "TodoApp",
+      "description": "A modern full-stack productivity dashboard built with PHP, MySQL, Tailwind CSS, and Vanilla JavaScript.",
+      "type": "Full-stack",
+      "tech": [
+        "PHP"
+      ],
+      "github": "https://github.com/RITH-1437/todo_app",
+      "live": "",
+      "status": "In progress",
+      "thumbnail": "",
+      "updated": "2026-11-28T22:13:20+07:00",
+      "private": false
+    },
+    {
+      "id": "terrain-rental",
+      "folder": "terrain-rental",
+      "name": "Terrain Rental",
+      "description": "Land rental platform with bookings, payments, reviews and favorites. Spring Boot API with Docker, Jenkins and Ansible deploys.",
+      "type": "Backend",
+      "tech": [
+        "Spring Boot",
+        "Java",
+        "Docker"
+      ],
+      "github": "https://github.com/RITH-1437/terrain-rental",
+      "live": "",
+      "status": "In progress",
+      "thumbnail": "",
+      "updated": "2026-11-28T22:13:14+07:00",
+      "private": false
+    },
+    {
+      "id": "rith-1437",
+      "folder": "RITH-1437",
+      "name": "GitHub Profile",
+      "description": "My GitHub profile README with a contribution snake, Pac-Man and 3D stats generated by GitHub Actions.",
+      "type": "Profile",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript"
+      ],
+      "github": "https://github.com/RITH-1437/RITH-1437",
+      "live": "https://rith-1437.github.io/RITH-1437/",
+      "status": "Live",
+      "thumbnail": "thumbnails/rith-1437.png",
+      "updated": "2026-11-28T22:13:10+07:00",
+      "private": false
+    },
+    {
+      "id": "our-little-universe",
+      "folder": "our-little-universe",
+      "name": "Our Little Universe",
+      "description": "A cinematic, interactive romantic birthday website, built for someone very special.",
+      "type": "Frontend",
+      "tech": [
+        "Next.js",
+        "React",
+        "GSAP",
+        "Framer Motion",
+        "TypeScript",
+        "Tailwind"
+      ],
+      "github": "https://github.com/RITH-1437/our-little-universe",
+      "live": "",
+      "status": "In progress",
+      "thumbnail": "",
+      "updated": "2026-11-28T22:13:02+07:00",
+      "private": false,
+      "hidden": true
+    },
+    {
+      "id": "myservice",
+      "folder": "MyService",
+      "name": "2Brothers Services",
+      "description": "Official website for 2Brothers Services, a two-person web and software development company in Phnom Penh, Cambodia, focused on tailored business websites, business…",
+      "type": "Frontend",
+      "tech": [
+        "Next.js",
+        "React",
+        "Framer Motion",
+        "TypeScript",
+        "Tailwind"
+      ],
+      "github": "https://github.com/RITH-1437/rin-nairith-services",
+      "live": "https://rin-nairith-services.vercel.app",
+      "status": "Live",
+      "thumbnail": "thumbnails/myservice.png",
+      "updated": "2026-11-28T22:12:50+07:00",
+      "private": false
+    },
+    {
+      "id": "motion-lab",
+      "folder": "motion-lab",
+      "name": "Motion Lab",
+      "description": "Animation playground with an editor, explore page and playground built on Three.js, GSAP and Framer Motion.",
+      "type": "Frontend",
+      "tech": [
+        "Next.js",
+        "React",
+        "Three.js",
+        "GSAP",
+        "Framer Motion",
+        "TypeScript",
+        "Tailwind"
+      ],
+      "github": "https://github.com/RITH-1437/motion-lab",
+      "live": "https://motion-lab-lyart.vercel.app",
+      "status": "Live",
+      "thumbnail": "thumbnails/motion-lab.png",
+      "updated": "2026-11-28T22:12:39+07:00",
+      "private": false
+    },
+    {
+      "id": "gokh",
+      "folder": "GoKH",
+      "name": "GoKH",
+      "description": "Trip planner for Cambodia: pick a destination, add your travel crew, choose dates, transport and stays, and split the budget.",
+      "type": "Frontend",
+      "tech": [
+        "Vue",
+        "TypeScript",
+        "Tailwind",
+        "Vite"
+      ],
+      "github": "https://github.com/RITH-1437/gokh",
+      "live": "https://gokh.vercel.app",
+      "status": "Live",
+      "thumbnail": "thumbnails/gokh.png",
+      "updated": "2026-11-28T22:12:19+07:00",
+      "private": false
+    },
+    {
+      "id": "educore",
+      "folder": "EduCore",
+      "name": "EduCore",
+      "description": "University Digital Administration Platform (Cambodian Universities).",
+      "type": "Full-stack",
+      "tech": [
+        "Vue",
+        "Laravel",
+        "Tailwind",
+        "Vite",
+        "PHP",
+        "Docker"
+      ],
+      "github": "https://github.com/RITH-1437/educore",
+      "live": "",
+      "status": "In progress",
+      "thumbnail": "",
+      "updated": "2026-11-28T22:12:12+07:00",
+      "private": false
+    },
+    {
+      "id": "ecommerce-project-vue",
+      "folder": "ecommerce-project-vue",
+      "name": "E-commerce Store",
+      "description": "Apple-style online store built with Vue for an ITC course, with a Spring Boot backend.",
+      "type": "Frontend",
+      "tech": [
+        "Vue",
+        "Vite"
+      ],
+      "github": "https://github.com/RITH-1437/ecommerce-project-vue",
+      "live": "https://ecommerce-project-vue.vercel.app",
+      "status": "Live",
+      "thumbnail": "thumbnails/ecommerce-project-vue.png",
+      "updated": "2026-11-28T22:12:06+07:00",
+      "private": false
+    },
+    {
+      "id": "devscore-ai",
+      "folder": "devscore-ai",
+      "name": "DevScore AI",
+      "description": "AI-powered GitHub portfolio analyzer that evaluates developer skills, repositories, and career growth using Laravel, OpenAI, and GitHub APIs.",
+      "type": "Full-stack",
+      "tech": [
+        "Laravel",
+        "Tailwind",
+        "Vite",
+        "PHP"
+      ],
+      "github": "https://github.com/RITH-1437/devscore-ai",
+      "live": "",
+      "status": "In progress",
+      "thumbnail": "",
+      "updated": "2026-11-28T22:11:59+07:00",
+      "private": false
+    },
+    {
+      "id": "cpu-scheduling",
+      "folder": "cpu-scheduling",
+      "name": "CPU Scheduling",
+      "description": "Interactive simulator for CPU scheduling algorithms: FCFS, SJF, Priority and Round Robin.",
+      "type": "Frontend",
+      "tech": [
+        "Vue",
+        "Vite"
+      ],
+      "github": "https://github.com/RITH-1437/cpu-scheduling",
+      "live": "https://rith-1437.github.io/cpu-scheduling/",
+      "status": "Live",
+      "thumbnail": "thumbnails/cpu-scheduling.png",
+      "updated": "2026-11-28T22:11:51+07:00",
+      "private": false
+    },
+    {
+      "id": "chess-with-ai",
+      "folder": "chess-with-ai",
+      "name": "Chess With AI",
+      "description": "Responsive browser chess: play White against a local JavaScript AI, with move highlighting. Built on chess.js.",
+      "type": "Static",
+      "tech": [
+        "chess.js",
+        "HTML",
+        "CSS",
+        "JavaScript"
+      ],
+      "github": "https://github.com/RITH-1437/chess-with-ai",
+      "live": "https://rith-1437.github.io/chess-with-ai/chess/",
+      "status": "Live",
+      "thumbnail": "thumbnails/chess-with-ai.png",
+      "updated": "2026-11-28T22:11:46+07:00",
+      "private": false,
+      "pinned": [
+        "live"
+      ]
+    },
+    {
+      "id": "ccop",
+      "folder": "CCOP",
+      "name": "CCOP",
+      "description": "A web-based platform that centralizes career opportunities in Cambodia, helping students and job seekers discover, bookmark, and apply for jobs, internships…",
+      "type": "Full-stack",
+      "tech": [
+        "Laravel",
+        "Tailwind",
+        "Vite",
+        "PHP"
+      ],
+      "github": "https://github.com/RITH-1437/CCOP",
+      "live": "",
+      "status": "In progress",
+      "thumbnail": "",
+      "updated": "2026-11-28T22:11:42+07:00",
+      "private": false
+    },
+    {
+      "id": "anime-verse-solo-leveling-verse",
+      "folder": "anime-verse/solo-leveling-verse",
+      "name": "Solo Leveling Verse",
+      "description": "Solo Leveling universe encyclopedia: hunters, shadows, gates, abilities and story arcs.",
+      "type": "Static",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript"
+      ],
+      "github": "https://github.com/RITH-1437/solo-leveling-verse",
+      "live": "https://rith-1437.github.io/solo-leveling-verse/",
+      "status": "Live",
+      "thumbnail": "thumbnails/anime-verse-solo-leveling-verse.png",
+      "updated": "2026-11-28T22:11:34+07:00",
+      "private": false
+    },
+    {
+      "id": "anime-verse-naruto-verse",
+      "folder": "anime-verse/naruto-verse",
+      "name": "Naruto Verse",
+      "description": "An immersive Naruto universe encyclopedia featuring shinobi characters, clan genealogies, bloodlines, tailed beasts, legendary weapons, jutsu, and the complete Naruto…",
+      "type": "Static",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript"
+      ],
+      "github": "https://github.com/RITH-1437/naruto-verse",
+      "live": "https://rith-1437.github.io/naruto-verse/",
+      "status": "Live",
+      "thumbnail": "thumbnails/anime-verse-naruto-verse.png",
+      "updated": "2026-11-28T22:11:28+07:00",
+      "private": false
+    },
+    {
+      "id": "anime-verse-mashle-verse",
+      "folder": "anime-verse/mashle-verse",
+      "name": "Mashle Verse",
+      "description": "Mashle Universe Encyclopedia — Characters, Magic, Divine Visionaries, Academy and Abilities.",
+      "type": "Static",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript"
+      ],
+      "github": "https://github.com/RITH-1437/mashle-verse",
+      "live": "https://rith-1437.github.io/mashle-verse/",
+      "status": "Live",
+      "thumbnail": "thumbnails/anime-verse-mashle-verse.png",
+      "updated": "2026-11-28T22:11:23+07:00",
+      "private": false
+    },
+    {
+      "id": "anime-verse-jujutsu-kaisen-verse",
+      "folder": "anime-verse/jujutsu-kaisen-verse",
+      "name": "Jujutsu Kaisen Verse",
+      "description": "Jujutsu Kaisen Universe Encyclopedia — Sorcerers, Cursed Spirits, Techniques, Domains and Clans.",
+      "type": "Static",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript"
+      ],
+      "github": "https://github.com/RITH-1437/jujutsu-kaisen-verse",
+      "live": "https://rith-1437.github.io/jujutsu-kaisen-verse/",
+      "status": "Live",
+      "thumbnail": "thumbnails/anime-verse-jujutsu-kaisen-verse.png",
+      "updated": "2026-11-28T22:11:17+07:00",
+      "private": false
+    },
+    {
+      "id": "anime-verse-hub",
+      "folder": "anime-verse/hub",
+      "name": "Anime Verse",
+      "description": "An immersive anime universe hub featuring interactive encyclopedias, characters, abilities, timelines, and relationship maps across multiple anime worlds.",
+      "type": "Static",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript"
+      ],
+      "github": "https://github.com/RITH-1437/anime-verse",
+      "live": "https://rith-1437.github.io/anime-verse/",
+      "status": "Live",
+      "thumbnail": "thumbnails/anime-verse-hub.png",
+      "updated": "2026-11-28T22:11:10+07:00",
+      "private": false
+    },
     {
       "id": "rithhub-dashboard",
       "folder": "rithhub-dashboard",
@@ -17,7 +555,7 @@
       "live": "https://rith-1437.github.io/RithHub/",
       "status": "Live",
       "thumbnail": "thumbnails/rithhub-dashboard.png",
-      "updated": "2026-11-28T21:15:28+07:00",
+      "updated": "2026-11-28T21:36:42+07:00",
       "private": false
     },
     {
@@ -77,543 +615,6 @@
       "status": "In progress",
       "thumbnail": "",
       "updated": "2026-11-28T20:47:34+07:00",
-      "private": false
-    },
-    {
-      "id": "gokh",
-      "folder": "GoKH",
-      "name": "GoKH",
-      "description": "Trip planner for Cambodia: pick a destination, add your travel crew, choose dates, transport and stays, and split the budget.",
-      "type": "Frontend",
-      "tech": [
-        "Vue",
-        "TypeScript",
-        "Tailwind",
-        "Vite"
-      ],
-      "github": "https://github.com/RITH-1437/gokh",
-      "live": "https://gokh.vercel.app",
-      "status": "Live",
-      "thumbnail": "thumbnails/gokh.png",
-      "updated": "2026-11-28T15:46:41+07:00",
-      "private": false
-    },
-    {
-      "id": "anime-verse-hub",
-      "folder": "anime-verse/hub",
-      "name": "Anime Verse",
-      "description": "An immersive anime universe hub featuring interactive encyclopedias, characters, abilities, timelines, and relationship maps across multiple anime worlds.",
-      "type": "Static",
-      "tech": [
-        "HTML",
-        "CSS",
-        "JavaScript"
-      ],
-      "github": "https://github.com/RITH-1437/anime-verse",
-      "live": "https://rith-1437.github.io/anime-verse/",
-      "status": "Live",
-      "thumbnail": "thumbnails/anime-verse-hub.png",
-      "updated": "2026-11-28T09:51:49+07:00",
-      "private": false
-    },
-    {
-      "id": "anime-verse-naruto-verse",
-      "folder": "anime-verse/naruto-verse",
-      "name": "Naruto Verse",
-      "description": "An immersive Naruto universe encyclopedia featuring shinobi characters, clan genealogies, bloodlines, tailed beasts, legendary weapons, jutsu, and the complete Naruto…",
-      "type": "Static",
-      "tech": [
-        "HTML",
-        "CSS",
-        "JavaScript"
-      ],
-      "github": "https://github.com/RITH-1437/naruto-verse",
-      "live": "https://rith-1437.github.io/naruto-verse/",
-      "status": "Live",
-      "thumbnail": "thumbnails/anime-verse-naruto-verse.png",
-      "updated": "2026-11-28T09:51:48+07:00",
-      "private": false
-    },
-    {
-      "id": "anime-verse-jujutsu-kaisen-verse",
-      "folder": "anime-verse/jujutsu-kaisen-verse",
-      "name": "Jujutsu Kaisen Verse",
-      "description": "Jujutsu Kaisen Universe Encyclopedia — Sorcerers, Cursed Spirits, Techniques, Domains and Clans.",
-      "type": "Static",
-      "tech": [
-        "HTML",
-        "CSS",
-        "JavaScript"
-      ],
-      "github": "https://github.com/RITH-1437/jujutsu-kaisen-verse",
-      "live": "https://rith-1437.github.io/jujutsu-kaisen-verse/",
-      "status": "Live",
-      "thumbnail": "thumbnails/anime-verse-jujutsu-kaisen-verse.png",
-      "updated": "2026-11-28T08:03:30+07:00",
-      "private": false
-    },
-    {
-      "id": "anime-verse-solo-leveling-verse",
-      "folder": "anime-verse/solo-leveling-verse",
-      "name": "Solo Leveling Verse",
-      "description": "Solo Leveling universe encyclopedia: hunters, shadows, gates, abilities and story arcs.",
-      "type": "Static",
-      "tech": [
-        "HTML",
-        "CSS",
-        "JavaScript"
-      ],
-      "github": "https://github.com/RITH-1437/solo-leveling-verse",
-      "live": "https://rith-1437.github.io/solo-leveling-verse/",
-      "status": "Live",
-      "thumbnail": "thumbnails/anime-verse-solo-leveling-verse.png",
-      "updated": "2026-11-28T07:41:58+07:00",
-      "private": false
-    },
-    {
-      "id": "anime-verse-mashle-verse",
-      "folder": "anime-verse/mashle-verse",
-      "name": "Mashle Verse",
-      "description": "Mashle Universe Encyclopedia — Characters, Magic, Divine Visionaries, Academy and Abilities.",
-      "type": "Static",
-      "tech": [
-        "HTML",
-        "CSS",
-        "JavaScript"
-      ],
-      "github": "https://github.com/RITH-1437/mashle-verse",
-      "live": "https://rith-1437.github.io/mashle-verse/",
-      "status": "Live",
-      "thumbnail": "thumbnails/anime-verse-mashle-verse.png",
-      "updated": "2026-11-28T07:41:54+07:00",
-      "private": false
-    },
-    {
-      "id": "portfolio",
-      "folder": "portfolio",
-      "name": "Portfolio",
-      "description": "My personal portfolio: projects, case studies, CV and cover letter, in English and Khmer.",
-      "type": "Static",
-      "tech": [
-        "HTML",
-        "CSS",
-        "JavaScript"
-      ],
-      "github": "https://github.com/RITH-1437/portfolio",
-      "live": "https://rin-nairith.vercel.app",
-      "status": "Live",
-      "thumbnail": "thumbnails/portfolio.png",
-      "updated": "2026-11-25T13:22:46+07:00",
-      "private": false
-    },
-    {
-      "id": "microsoft-lesson",
-      "folder": "microsoft_lesson",
-      "name": "Microsoft Office Learning",
-      "description": "An interactive, beginner-friendly course for Microsoft Word and Excel, built for administrative and office skills. It combines structured lessons, click-level tutorials…",
-      "type": "Frontend",
-      "tech": [
-        "React",
-        "Framer Motion",
-        "TypeScript",
-        "Tailwind",
-        "Vite"
-      ],
-      "github": "https://github.com/RITH-1437/microsoft-office-learning",
-      "live": "https://e-microsoft.vercel.app",
-      "status": "Live",
-      "thumbnail": "thumbnails/microsoft-lesson.png",
-      "updated": "2026-11-21T11:07:36+07:00",
-      "private": false
-    },
-    {
-      "id": "math",
-      "folder": "math",
-      "name": "High School Math",
-      "description": "High School Math is a browser-native digital textbook and interactive mathematics laboratory crafted for secondary school students, educators, and candidates preparing…",
-      "type": "Frontend",
-      "tech": [
-        "React",
-        "TypeScript",
-        "Vite"
-      ],
-      "github": "https://github.com/RITH-1437/high-school-math",
-      "live": "https://math-high-school.vercel.app/",
-      "status": "Live",
-      "thumbnail": "thumbnails/math.png",
-      "updated": "2026-11-19T17:07:17+07:00",
-      "private": false
-    },
-    {
-      "id": "motion-lab",
-      "folder": "motion-lab",
-      "name": "Motion Lab",
-      "description": "Animation playground with an editor, explore page and playground built on Three.js, GSAP and Framer Motion.",
-      "type": "Frontend",
-      "tech": [
-        "Next.js",
-        "React",
-        "Three.js",
-        "GSAP",
-        "Framer Motion",
-        "TypeScript",
-        "Tailwind"
-      ],
-      "github": "https://github.com/RITH-1437/motion-lab",
-      "live": "https://motion-lab-lyart.vercel.app",
-      "status": "Live",
-      "thumbnail": "thumbnails/motion-lab.png",
-      "updated": "2026-11-12T17:14:05+07:00",
-      "private": false
-    },
-    {
-      "id": "educore",
-      "folder": "EduCore",
-      "name": "EduCore",
-      "description": "University Digital Administration Platform (Cambodian Universities).",
-      "type": "Full-stack",
-      "tech": [
-        "Vue",
-        "Laravel",
-        "Tailwind",
-        "Vite",
-        "PHP",
-        "Docker"
-      ],
-      "github": "https://github.com/RITH-1437/educore",
-      "live": "",
-      "status": "In progress",
-      "thumbnail": "",
-      "updated": "2026-10-15T09:57:12+07:00",
-      "private": false
-    },
-    {
-      "id": "rith-1437",
-      "folder": "RITH-1437",
-      "name": "GitHub Profile",
-      "description": "My GitHub profile README with a contribution snake, Pac-Man and 3D stats generated by GitHub Actions.",
-      "type": "Profile",
-      "tech": [
-        "HTML",
-        "CSS",
-        "JavaScript"
-      ],
-      "github": "https://github.com/RITH-1437/RITH-1437",
-      "live": "https://rith-1437.github.io/RITH-1437/",
-      "status": "Live",
-      "thumbnail": "thumbnails/rith-1437.png",
-      "updated": "2026-09-28T16:20:10+07:00",
-      "private": false
-    },
-    {
-      "id": "myservice",
-      "folder": "MyService",
-      "name": "2Brothers Services",
-      "description": "Official website for 2Brothers Services, a two-person web and software development company in Phnom Penh, Cambodia, focused on tailored business websites, business…",
-      "type": "Frontend",
-      "tech": [
-        "Next.js",
-        "React",
-        "Framer Motion",
-        "TypeScript",
-        "Tailwind"
-      ],
-      "github": "https://github.com/RITH-1437/rin-nairith-services",
-      "live": "https://rin-nairith-services.vercel.app",
-      "status": "Live",
-      "thumbnail": "thumbnails/myservice.png",
-      "updated": "2026-09-26T16:37:07+07:00",
-      "private": false
-    },
-    {
-      "id": "our-little-universe",
-      "folder": "our-little-universe",
-      "name": "Our Little Universe",
-      "description": "A cinematic, interactive romantic birthday website, built for someone very special.",
-      "type": "Frontend",
-      "tech": [
-        "Next.js",
-        "React",
-        "GSAP",
-        "Framer Motion",
-        "TypeScript",
-        "Tailwind"
-      ],
-      "github": "",
-      "live": "",
-      "status": "In progress",
-      "thumbnail": "",
-      "updated": "2026-09-11T14:59:17+07:00",
-      "private": true,
-      "hidden": true
-    },
-    {
-      "id": "twintech-twintech",
-      "folder": "twintech/TwinTech",
-      "name": "TwinTech",
-      "description": "A modern full-stack computer inventory, repair, and asset management platform built with React, TypeScript, Tailwind CSS, Laravel, and PostgreSQL.",
-      "type": "Full-stack",
-      "tech": [
-        "React",
-        "Laravel",
-        "TypeScript",
-        "Tailwind",
-        "Vite",
-        "PHP",
-        "Docker"
-      ],
-      "github": "https://github.com/RITH-1437/twintech",
-      "live": "",
-      "status": "In progress",
-      "thumbnail": "",
-      "updated": "2026-08-22T18:30:18+07:00",
-      "private": false
-    },
-    {
-      "id": "devscore-ai",
-      "folder": "devscore-ai",
-      "name": "DevScore AI",
-      "description": "AI-powered GitHub portfolio analyzer that evaluates developer skills, repositories, and career growth using Laravel, OpenAI, and GitHub APIs.",
-      "type": "Full-stack",
-      "tech": [
-        "Laravel",
-        "Tailwind",
-        "Vite",
-        "PHP"
-      ],
-      "github": "https://github.com/RITH-1437/devscore-ai",
-      "live": "",
-      "status": "In progress",
-      "thumbnail": "",
-      "updated": "2026-08-12T17:09:13+07:00",
-      "private": false
-    },
-    {
-      "id": "zero-ping",
-      "folder": "zero-ping",
-      "name": "ZeroPing",
-      "description": "A modern PHP framework built from scratch.",
-      "type": "Backend",
-      "tech": [
-        "Tailwind",
-        "PHP",
-        "Docker"
-      ],
-      "github": "https://github.com/RITH-1437/ZeroPing",
-      "live": "",
-      "status": "In progress",
-      "thumbnail": "",
-      "updated": "2026-08-01T23:39:15+07:00",
-      "private": false
-    },
-    {
-      "id": "ccop",
-      "folder": "CCOP",
-      "name": "CCOP",
-      "description": "A web-based platform that centralizes career opportunities in Cambodia, helping students and job seekers discover, bookmark, and apply for jobs, internships…",
-      "type": "Full-stack",
-      "tech": [
-        "Laravel",
-        "Tailwind",
-        "Vite",
-        "PHP"
-      ],
-      "github": "https://github.com/RITH-1437/CCOP",
-      "live": "",
-      "status": "No deploy",
-      "thumbnail": "",
-      "updated": "2026-07-27T09:44:07+07:00",
-      "private": false
-    },
-    {
-      "id": "notesapp",
-      "folder": "NotesApp",
-      "name": "NotesApp",
-      "description": "A modern full-stack Notes application built with ASP.NET Core 8 Web API, Dapper, SQL Server, and Vue 3.",
-      "type": "Full-stack",
-      "tech": [
-        "Vue",
-        ".NET",
-        "TypeScript",
-        "Tailwind",
-        "Vite",
-        "C#"
-      ],
-      "github": "https://github.com/RITH-1437/notes-app",
-      "live": "",
-      "status": "In progress",
-      "thumbnail": "",
-      "updated": "2026-07-06T04:42:52+07:00",
-      "private": false
-    },
-    {
-      "id": "valor",
-      "folder": "valor",
-      "name": "Valor",
-      "description": "VALOR is a sophisticated, full-stack e-commerce platform specifically designed for the premium men's fashion market. This project demonstrates a production-ready mobile…",
-      "type": "Mobile",
-      "tech": [
-        "Flutter",
-        "Laravel",
-        "Tailwind",
-        "Vite",
-        "PHP",
-        "Dart"
-      ],
-      "github": "https://github.com/RITH-1437/valor",
-      "live": "",
-      "status": "In progress",
-      "thumbnail": "",
-      "updated": "2026-06-28T23:54:44+07:00",
-      "private": false
-    },
-    {
-      "id": "terrain-rental",
-      "folder": "terrain-rental",
-      "name": "Terrain Rental",
-      "description": "Land rental platform with bookings, payments, reviews and favorites. Spring Boot API with Docker, Jenkins and Ansible deploys.",
-      "type": "Backend",
-      "tech": [
-        "Spring Boot",
-        "Java",
-        "Docker"
-      ],
-      "github": "https://github.com/RITH-1437/terrain-rental",
-      "live": "",
-      "status": "No deploy",
-      "thumbnail": "",
-      "updated": "2026-06-15T20:13:52+07:00",
-      "private": false
-    },
-    {
-      "id": "prompthub",
-      "folder": "PromptHub",
-      "name": "PromptHub",
-      "description": "PromptHub is a modern, community-driven platform built with Laravel for discovering, sharing, and collaborating on high-quality AI prompts (ChatGPT, Midjourney, Claude…",
-      "type": "Full-stack",
-      "tech": [
-        "Laravel",
-        "Tailwind",
-        "Vite",
-        "PHP"
-      ],
-      "github": "https://github.com/RITH-1437/prompthub",
-      "live": "",
-      "status": "In progress",
-      "thumbnail": "",
-      "updated": "2026-06-13T13:33:27+07:00",
-      "private": false
-    },
-    {
-      "id": "chess-with-ai",
-      "folder": "chess-with-ai",
-      "name": "Chess With AI",
-      "description": "Responsive browser chess: play White against a local JavaScript AI, with move highlighting. Built on chess.js.",
-      "type": "Static",
-      "tech": [
-        "chess.js",
-        "HTML",
-        "CSS",
-        "JavaScript"
-      ],
-      "github": "https://github.com/RITH-1437/chess-with-ai",
-      "live": "https://rith-1437.github.io/chess-with-ai/chess/",
-      "status": "Live",
-      "thumbnail": "thumbnails/chess-with-ai.png",
-      "updated": "2026-06-11T07:00:50+07:00",
-      "private": false,
-      "pinned": [
-        "live"
-      ]
-    },
-    {
-      "id": "todoapp",
-      "folder": "TodoApp",
-      "name": "TodoApp",
-      "description": "A modern full-stack productivity dashboard built with PHP, MySQL, Tailwind CSS, and Vanilla JavaScript.",
-      "type": "Full-stack",
-      "tech": [
-        "PHP"
-      ],
-      "github": "https://github.com/RITH-1437/todo_app",
-      "live": "",
-      "status": "In progress",
-      "thumbnail": "",
-      "updated": "2026-06-04T07:12:44+07:00",
-      "private": false
-    },
-    {
-      "id": "trip-planner-pro",
-      "folder": "trip-planner-pro",
-      "name": "Trip Planner Pro",
-      "description": "TODO: Document your project here",
-      "type": "Frontend",
-      "tech": [
-        "React",
-        "Framer Motion",
-        "TypeScript",
-        "Tailwind",
-        "Vite"
-      ],
-      "github": "",
-      "live": "",
-      "status": "In progress",
-      "thumbnail": "",
-      "updated": "2026-03-31T15:55:55Z",
-      "private": true
-    },
-    {
-      "id": "cpu-scheduling",
-      "folder": "cpu-scheduling",
-      "name": "CPU Scheduling",
-      "description": "Interactive simulator for CPU scheduling algorithms: FCFS, SJF, Priority and Round Robin.",
-      "type": "Frontend",
-      "tech": [
-        "Vue",
-        "Vite"
-      ],
-      "github": "https://github.com/RITH-1437/cpu-scheduling",
-      "live": "https://rith-1437.github.io/cpu-scheduling/",
-      "status": "Live",
-      "thumbnail": "thumbnails/cpu-scheduling.png",
-      "updated": "2026-02-08T15:22:09+07:00",
-      "private": false
-    },
-    {
-      "id": "trading-discipline",
-      "folder": "Trading-discipline",
-      "name": "Trading Discipline",
-      "description": "A minimal, clean trading discipline tracker for manual trading. No automation—just clarity, rules, and focus.",
-      "type": "Frontend",
-      "tech": [
-        "React",
-        "TypeScript",
-        "Tailwind",
-        "Vite",
-        "Python"
-      ],
-      "github": "https://github.com/RITH-1437/Trading-discipline",
-      "live": "https://rith-1437.github.io/Trading-discipline/",
-      "status": "Live",
-      "thumbnail": "",
-      "updated": "2026-01-19T03:49:47+07:00",
-      "private": false
-    },
-    {
-      "id": "ecommerce-project-vue",
-      "folder": "ecommerce-project-vue",
-      "name": "E-commerce Store",
-      "description": "Apple-style online store built with Vue for an ITC course, with a Spring Boot backend.",
-      "type": "Frontend",
-      "tech": [
-        "Vue",
-        "Vite"
-      ],
-      "github": "https://github.com/RITH-1437/ecommerce-project-vue",
-      "live": "https://ecommerce-project-vue.vercel.app",
-      "status": "Live",
-      "thumbnail": "thumbnails/ecommerce-project-vue.png",
-      "updated": "2025-12-05T05:58:32+07:00",
       "private": false
     }
   ]
