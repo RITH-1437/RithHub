@@ -1,4 +1,4 @@
-/* RithHub dashboard — plain JS, no build step. Reads projects.json and drives the whole dashboard. */
+/* RithHub dashboard — source file (run `npm run build` to regenerate assets/app.min.js). Reads projects.json and drives the whole dashboard. */
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -470,7 +470,10 @@
         const live = projects.filter((p) => p.status === 'Live').length;
         els.heroSub.textContent = `${projects.length} projects · ${live} live on the web · built by ${data.githubUser ?? 'me'}.`;
         if (data.githubUser) els.profile.href = `https://github.com/${encodeURIComponent(data.githubUser)}`;
-        if (data.generated) els.synced.textContent = `Synced ${new Date(data.generated).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' })}`;
+        const genTs = data.generated ? new Date(data.generated) : null;
+        els.synced.textContent = genTs && !Number.isNaN(genTs.getTime())
+          ? `Synced ${genTs.toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' })}`
+          : 'Synced';
         render(animate);
       })
       .catch((err) => {
