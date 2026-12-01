@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-01T07:49:34.899Z",
+  "generated": "2026-12-01T08:42:51.304Z",
   "githubUser": "RITH-1437",
   "projects": [
     {
@@ -17,7 +17,28 @@
       "live": "https://rith-1437.github.io/RithHub/",
       "status": "Live",
       "thumbnail": "thumbnails/rithhub-dashboard.png",
-      "updated": "2026-12-01T00:16:05+07:00",
+      "updated": "2026-12-01T15:35:09+07:00",
+      "private": false
+    },
+    {
+      "id": "ccop",
+      "folder": "CCOP",
+      "name": "CCOP",
+      "description": "A web-based platform that centralizes career opportunities in Cambodia, helping students and job seekers discover, bookmark, and apply for jobs, internships…",
+      "type": "Full-stack",
+      "tech": [
+        "React",
+        "Laravel",
+        "TypeScript",
+        "Tailwind",
+        "Vite",
+        "PHP"
+      ],
+      "github": "https://github.com/RITH-1437/CCOP",
+      "live": "",
+      "status": "In progress",
+      "thumbnail": "",
+      "updated": "2026-12-01T15:24:21+07:00",
       "private": false
     },
     {
@@ -151,7 +172,7 @@
       ],
       "github": "https://github.com/RITH-1437/todo_app",
       "live": "",
-      "status": "In progress",
+      "status": "Completed",
       "thumbnail": "",
       "updated": "2026-11-30T23:56:02+07:00",
       "private": false
@@ -170,7 +191,7 @@
       ],
       "github": "https://github.com/RITH-1437/prompthub",
       "live": "",
-      "status": "In progress",
+      "status": "Completed",
       "thumbnail": "",
       "updated": "2026-11-30T23:55:52+07:00",
       "private": false
@@ -213,7 +234,7 @@
       ],
       "github": "https://github.com/RITH-1437/notes-app",
       "live": "",
-      "status": "In progress",
+      "status": "Completed",
       "thumbnail": "",
       "updated": "2026-11-30T23:54:42+07:00",
       "private": false
@@ -307,7 +328,7 @@
       ],
       "github": "https://github.com/RITH-1437/terrain-rental",
       "live": "",
-      "status": "In progress",
+      "status": "Completed",
       "thumbnail": "",
       "updated": "2026-11-30T23:37:52+07:00",
       "private": false
@@ -514,7 +535,7 @@
       ],
       "github": "https://github.com/RITH-1437/ZeroPing",
       "live": "",
-      "status": "In progress",
+      "status": "Completed",
       "thumbnail": "",
       "updated": "2026-11-28T23:50:28+07:00",
       "private": false
@@ -533,7 +554,7 @@
       ],
       "github": "https://github.com/RITH-1437/devscore-ai",
       "live": "",
-      "status": "In progress",
+      "status": "Completed",
       "thumbnail": "",
       "updated": "2026-11-28T23:50:15+07:00",
       "private": false
@@ -596,28 +617,9 @@
       ],
       "github": "https://github.com/RITH-1437/educore",
       "live": "",
-      "status": "In progress",
+      "status": "Completed",
       "thumbnail": "",
       "updated": "2026-11-28T23:49:18+07:00",
-      "private": false
-    },
-    {
-      "id": "ccop",
-      "folder": "CCOP",
-      "name": "CCOP",
-      "description": "A web-based platform that centralizes career opportunities in Cambodia, helping students and job seekers discover, bookmark, and apply for jobs, internships…",
-      "type": "Full-stack",
-      "tech": [
-        "Laravel",
-        "Tailwind",
-        "Vite",
-        "PHP"
-      ],
-      "github": "https://github.com/RITH-1437/CCOP",
-      "live": "",
-      "status": "In progress",
-      "thumbnail": "",
-      "updated": "2026-11-28T23:49:07+07:00",
       "private": false
     }
   ]

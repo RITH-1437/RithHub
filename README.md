@@ -6,7 +6,7 @@ A glassmorphic control center for all my projects: what's live, where the code i
 
 ## What's in the dashboard
 
-- **Overview** — hero, 4 animated KPI cards, status donut, top-technology bars, a recent-activity timeline and a clickable **project flow diagram** (All → In progress → Live, with a No deploy branch; animated solid-color connectors)
+- **Overview** — hero, 4 animated KPI cards, status donut, top-technology bars, a recent-activity timeline and a clickable **project flow diagram** (All → In progress → Live, with a Completed branch; animated solid-color connectors)
 - **Projects** — one card per project: screenshot, description, tech badges, status, *Visit site* and *GitHub* buttons
 - **Analytics** — KPIs + charts only; **Activity** — full-width timeline
 - **Refresh** — re-fetches `projects.json` with a spinning icon and solid-color **skeleton placeholders** while loading; initial load uses the same skeletons
@@ -51,7 +51,7 @@ git add -A && git commit -m "sync projects" && git push   # Pages redeploys auto
 | Type + tech | `package.json`, `composer.json`, `pom.xml`, `pubspec.yaml`, `*.csproj`, Python files, `index.html` |
 | GitHub URL | `git remote origin` + GitHub API (renamed repos are followed) |
 | Live URL | the first that responds: repo *homepage* → GitHub Pages → links in the README that match the project name |
-| Status | **Live** if a URL responds · **In progress** if no repo, uncommitted/unpushed work or commits in the last 30 days · otherwise **No deploy** |
+| Status | **Live** if a URL responds · **In progress** if no repo, not pushed to GitHub, or uncommitted/unpushed work · **Completed** if clean and pushed with no live web deploy |
 
 Options: `npm run sync:offline` (no network), `node scripts/sync.mjs --dry` (print only).
 Without a token the GitHub API allows 60 requests/hour; set `GITHUB_TOKEN` (or install the `gh` CLI and log in) for more. Answers are cached in `.cache/`.

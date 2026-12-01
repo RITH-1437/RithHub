@@ -263,7 +263,8 @@ async function build(dir, prev) {
   let github = g?.owner ? `https://github.com/${g.owner}/${g.repo}` : '';
   let repoName = g?.repo ?? '';
   let apiDescription = '';
-  let isPrivate = false;
+  let isPrivate = Boolean(prev?.private);
+  if (isPrivate) github = '';
   const candidates = [];
   if (prev?.live && pinned.has('live')) candidates.push(prev.live);
 
@@ -271,6 +272,7 @@ async function build(dir, prev) {
     const r = await githubRepo(g.owner, g.repo);
     if (r.missing) { isPrivate = true; github = ''; }
     else if (!r.error) {
+      isPrivate = false;
       github = r.html_url; repoName = r.name; apiDescription = r.description ?? '';
       if (r.homepage) candidates.push(r.homepage);
       if (r.has_pages) candidates.push(r.name.toLowerCase() === `${r.owner.login.toLowerCase()}.github.io` ? `https://${r.name}/` : `https://${r.owner.login.toLowerCase()}.github.io/${r.name}/`);
@@ -301,10 +303,11 @@ async function build(dir, prev) {
       if (!isSafeHttpUrl(url)) continue;
       if (await isUp(url)) { live = url; break; }
     }
+    if (!live && pinned.has('live') && prev?.live) live = prev.live;
   }
 
-  const recent = g?.updated && Date.now() - new Date(g.updated).getTime() < 30 * 864e5;
-  const status = live ? 'Live' : (!g || !github || g.dirty > 0 || g.ahead > 0 || recent) ? 'In progress' : 'No deploy';
+  const effectiveGithub = pinned.has('github') && prev && 'github' in prev ? prev.github : github;
+  const status = live ? 'Live' : (!g || !effectiveGithub || g.dirty > 0 || g.ahead > 0) ? 'In progress' : 'Completed';
 
   const thumbFile = ['png', 'jpg', 'jpeg', 'webp', 'svg'].map((e) => `thumbnails/${id}.${e}`).find((f) => exists(path.join(DASH, f)));
 

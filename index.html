@@ -63,8 +63,8 @@
       <p class="nav-label">Quick filters</p>
       <div class="quick" id="quick-filters" role="group" aria-label="Filter by status">
         <button class="quick__item" type="button" data-status="Live" aria-pressed="false"><span class="dot dot--live"></span><span class="quick__label">Live</span><span class="quick__n" data-count="Live">0</span></button>
+        <button class="quick__item" type="button" data-status="Completed" aria-pressed="false"><span class="dot dot--idle"></span><span class="quick__label">Completed</span><span class="quick__n" data-count="Completed">0</span></button>
         <button class="quick__item" type="button" data-status="In progress" aria-pressed="false"><span class="dot dot--wip"></span><span class="quick__label">In progress</span><span class="quick__n" data-count="In progress">0</span></button>
-        <button class="quick__item" type="button" data-status="No deploy" aria-pressed="false"><span class="dot dot--idle"></span><span class="quick__label">No deploy</span><span class="quick__n" data-count="No deploy">0</span></button>
       </div>
 
       <div class="sidebar__foot">
@@ -156,10 +156,10 @@
               </button>
               <div class="flow__branch">
                 <span class="flow-wire flow-wire--down" aria-hidden="true"><svg viewBox="0 0 20 64" preserveAspectRatio="none"><path class="wire-base" d="M10 0V64" /><path class="wire-dash" d="M10 0V64" /></svg></span>
-                <button class="flow-node flow-node--idle flow-node--sm" type="button" data-status="No deploy" aria-pressed="false">
+                <button class="flow-node flow-node--idle flow-node--sm" type="button" data-status="Completed" aria-pressed="false">
                   <span class="flow-node__icon"><svg aria-hidden="true"><use href="#i-box" /></svg></span>
-                  <strong class="flow-node__n" data-count="No deploy">0</strong>
-                  <span class="flow-node__label">No deploy</span>
+                  <strong class="flow-node__n" data-count="Completed">0</strong>
+                  <span class="flow-node__label">Completed</span>
                 </button>
               </div>
             </div>
@@ -180,8 +180,8 @@
           <div class="chips chips--status" id="status-filters" role="group" aria-label="Filter by status">
             <button class="chip" type="button" data-status="All" aria-pressed="true">All <span class="chip__n" data-count="All">0</span></button>
             <button class="chip" type="button" data-status="Live" aria-pressed="false"><span class="dot dot--live" aria-hidden="true"></span>Live <span class="chip__n" data-count="Live">0</span></button>
+            <button class="chip" type="button" data-status="Completed" aria-pressed="false"><span class="dot dot--idle" aria-hidden="true"></span>Completed <span class="chip__n" data-count="Completed">0</span></button>
             <button class="chip" type="button" data-status="In progress" aria-pressed="false"><span class="dot dot--wip" aria-hidden="true"></span>In progress <span class="chip__n" data-count="In progress">0</span></button>
-            <button class="chip" type="button" data-status="No deploy" aria-pressed="false"><span class="dot dot--idle" aria-hidden="true"></span>No deploy <span class="chip__n" data-count="No deploy">0</span></button>
           </div>
           <div class="chips" id="type-filters" role="group" aria-label="Filter by type"></div>
           <div class="grid" id="grid" aria-label="Project cards">
@@ -192,6 +192,7 @@
             <p>No projects match those filters.</p>
             <button class="btn btn--primary" id="reset" type="button">Clear filters</button>
           </div>
+          <nav class="pagination" id="pagination" aria-label="Projects pagination" hidden></nav>
         </section>
       </main>
     </div>

@@ -10,37 +10,47 @@
     legend: $('#legend'), bars: $('#bars'), timeline: $('#timeline'),
     heroSub: $('#hero-sub'), synced: $('#synced'), profile: $('#profile-link'),
     search: $('#search'), sort: $('#sort'), statusFilters: $('#status-filters'), types: $('#type-filters'),
-    count: $('#result-count'), grid: $('#grid'), empty: $('#empty'), reset: $('#reset'),
+    count: $('#result-count'), grid: $('#grid'), empty: $('#empty'), reset: $('#reset'), pagination: $('#pagination'),
+    projectsSection: $('#projects'),
     theme: $('#theme-toggle'), tpl: $('#card-tpl'), refresh: $('#refresh'), flow: $('#flow'),
   };
 
   const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const STATUSES = [
     { key: 'Live', cls: 'live', label: 'Live' },
+    { key: 'Completed', cls: 'idle', label: 'Completed' },
     { key: 'In progress', cls: 'wip', label: 'In progress' },
-    { key: 'No deploy', cls: 'idle', label: 'No deploy' },
   ];
-  const STATUS_RANK = { Live: 0, 'In progress': 1, 'No deploy': 2 };
+  const STATUS_RANK = { Live: 0, Completed: 1, 'In progress': 2 };
   const KPI_DEFS = [
     { key: 'All', cls: 'all', label: 'Total projects', tag: 'all time', icon: 'i-layer' },
     { key: 'Live', cls: 'live', label: 'Live projects', tag: 'deployed', icon: 'i-globe' },
+    { key: 'Completed', cls: 'idle', label: 'Completed', tag: 'code ready', icon: 'i-box' },
     { key: 'In progress', cls: 'wip', label: 'In progress', tag: 'building', icon: 'i-code' },
-    { key: 'No deploy', cls: 'idle', label: 'No deploy', tag: 'archived', icon: 'i-box' },
   ];
   const VIEWS = { overview: 'Overview', projects: 'Projects', analytics: 'Analytics', activity: 'Activity' };
   const VALID_SORTS = ['updated', 'name', 'status'];
-  const VALID_STATUSES = ['All', 'Live', 'In progress', 'No deploy'];
+  const VALID_STATUSES = ['All', 'Live', 'Completed', 'In progress'];
+  const PER_PAGE = 9;
+  const normalizeStatus = (s) => {
+    if (s === 'Live' || s === 'In progress' || s === 'Completed') return s;
+    if (s === 'No deploy' || s === 'Done') return 'Completed';
+    return 'Completed';
+  };
 
-  // State lives in the URL (?q=&type=&status=&sort=&view=) so views can be shared/bookmarked.
+  // State lives in the URL (?q=&type=&status=&sort=&view=&page=) so views can be shared/bookmarked.
   const params = new URLSearchParams(location.search);
   const sortParam = params.get('sort');
-  const statusParam = params.get('status');
+  const rawStatus = params.get('status');
+  const statusParam = rawStatus === 'No deploy' || rawStatus === 'Done' ? 'Completed' : rawStatus;
+  const pageParam = Number.parseInt(params.get('page'), 10);
   const state = {
     q: params.get('q') ?? '',
     type: params.get('type') ?? 'All',
     status: VALID_STATUSES.includes(statusParam) ? statusParam : 'All',
     sort: VALID_SORTS.includes(sortParam) ? sortParam : 'updated',
     view: VIEWS[params.get('view')] ? params.get('view') : 'overview',
+    page: Number.isFinite(pageParam) && pageParam >= 1 ? pageParam : 1,
   };
   let projects = [], donutFrame = 0, kpiSettleTimer = 0;
   const countFrames = new Set();
@@ -95,11 +105,11 @@
     const words = s.replace(/([a-z])([A-Z])/g, '$1 $2').replace(/[^\p{L}\p{N} ]/gu, ' ').split(/\s+/).filter(Boolean);
     return (words.length > 1 ? words[0][0] + words[1][0] : s.slice(0, 2)).toUpperCase();
   }
-  const statusCls = (status) => STATUSES.find((s) => s.key === status)?.cls ?? 'idle';
+  const statusCls = (status) => STATUSES.find((s) => s.key === normalizeStatus(status))?.cls ?? 'idle';
 
   function matches(p, { ignore } = {}) {
     const type = p.type ?? 'Other';
-    const status = p.status ?? 'No deploy';
+    const status = normalizeStatus(p.status);
     if (ignore !== 'type' && state.type !== 'All' && type !== state.type) return false;
     if (ignore !== 'status' && state.status !== 'All' && status !== state.status) return false;
     if (state.q) {
@@ -112,15 +122,15 @@
     const by = {
       updated: (a, b) => (b.updated ?? '').localeCompare(a.updated ?? ''),
       name: (a, b) => (a.name ?? '').localeCompare(b.name ?? ''),
-      status: (a, b) => (STATUS_RANK[a.status] ?? 99) - (STATUS_RANK[b.status] ?? 99) || (b.updated ?? '').localeCompare(a.updated ?? ''),
+      status: (a, b) => (STATUS_RANK[normalizeStatus(a.status)] ?? 99) - (STATUS_RANK[normalizeStatus(b.status)] ?? 99) || (b.updated ?? '').localeCompare(a.updated ?? ''),
     }[state.sort] ?? (() => 0);
     return [...list].sort((a, b) => (a.order ?? 999) - (b.order ?? 999) || by(a, b));
   }
   const statusCounts = (list) => ({
     All: list.length,
-    Live: list.filter((p) => p.status === 'Live').length,
-    'In progress': list.filter((p) => p.status === 'In progress').length,
-    'No deploy': list.filter((p) => (p.status ?? 'No deploy') === 'No deploy').length,
+    Live: list.filter((p) => normalizeStatus(p.status) === 'Live').length,
+    Completed: list.filter((p) => normalizeStatus(p.status) === 'Completed').length,
+    'In progress': list.filter((p) => normalizeStatus(p.status) === 'In progress').length,
   });
 
   // ---------- Animation helpers ----------
@@ -202,7 +212,7 @@
     els.legend.innerHTML = STATUSES.map((s) =>
       `<li><span class="dot dot--${s.cls}"></span>${s.label}<b>${counts[s.key]}</b></li>`).join('');
 
-    const parts = { live: counts.Live / total, wip: counts['In progress'] / total, idle: counts['No deploy'] / total };
+    const parts = { live: counts.Live / total, wip: counts['In progress'] / total, idle: counts.Completed / total };
     animate && !REDUCED ? animateDonut(parts) : applyDonut(parts, 1);
 
     const tech = new Map();
@@ -221,7 +231,7 @@
       const url = safeUrl(p.live) || safeUrl(p.github) || '';
       const name = escapeHTML(p.name ?? '');
       return `<li>${url ? `<a href="${escapeHTML(url)}" target="_blank" rel="noopener">${name}</a>` : `<span>${name}</span>`}
-        <small>${timeAgo(p.updated) || 'no date'} · ${escapeHTML(p.status ?? 'No deploy')}</small></li>`;
+        <small>${timeAgo(p.updated) || 'no date'} · ${escapeHTML(normalizeStatus(p.status))}</small></li>`;
     }).join('');
   }
 
@@ -240,7 +250,7 @@
   function card(p, i) {
     const node = els.tpl.content.firstElementChild.cloneNode(true);
     const name = p.name ?? '';
-    const statusText = p.status ?? 'No deploy';
+    const statusText = normalizeStatus(p.status);
     const typeText = p.type ?? 'Other';
     node.style.setProperty('--i', i);
     node.querySelector('.card__art span').textContent = initials(name);
@@ -286,6 +296,41 @@
     return node;
   }
 
+  // ---------- Render: pagination ----------
+  function pageTokens(current, total) {
+    if (total <= 7) return Array.from({ length: total }, (_, i) => i + 1);
+    const pages = new Set([1, total, current - 1, current, current + 1]);
+    const sortedPages = [...pages].filter((n) => n >= 1 && n <= total).sort((a, b) => a - b);
+    const out = [];
+    for (let i = 0; i < sortedPages.length; i++) {
+      if (i > 0 && sortedPages[i] - sortedPages[i - 1] > 1) out.push('…');
+      out.push(sortedPages[i]);
+    }
+    return out;
+  }
+
+  function renderPagination(totalItems, totalPages) {
+    if (totalItems === 0 || totalPages <= 1) {
+      els.pagination.hidden = true;
+      els.pagination.innerHTML = '';
+      return;
+    }
+    const btns = pageTokens(state.page, totalPages).map((item) => {
+      if (item === '…') return '<span class="pagination__dots" aria-hidden="true">…</span>';
+      const active = item === state.page;
+      return `<button class="page-btn${active ? ' is-active' : ''}" type="button" data-page="${item}"${active ? ' aria-current="page"' : ''} aria-label="Page ${item}">${item}</button>`;
+    }).join('');
+
+    els.pagination.innerHTML = `
+      <span class="pagination__info">Page <strong>${state.page}</strong> of ${totalPages}</span>
+      <div class="pagination__controls">
+        <button class="page-btn page-btn--prev" type="button" data-page="${state.page - 1}"${state.page <= 1 ? ' disabled' : ''} aria-label="Previous page"><svg aria-hidden="true"><use href="#i-chevron" /></svg><span>Prev</span></button>
+        ${btns}
+        <button class="page-btn page-btn--next" type="button" data-page="${state.page + 1}"${state.page >= totalPages ? ' disabled' : ''} aria-label="Next page"><span>Next</span><svg aria-hidden="true"><use href="#i-chevron" /></svg></button>
+      </div>`;
+    els.pagination.hidden = false;
+  }
+
   // ---------- Render: everything ----------
   function render(animate = false) {
     const visible = projects.filter((p) => matches(p, { ignore: 'status' }));
@@ -295,10 +340,22 @@
     renderTypeChips();
     updateSubnavActive();
     const list = sorted(projects.filter((p) => matches(p)));
-    els.grid.replaceChildren(...list.map(card));
+    const totalPages = Math.max(1, Math.ceil(list.length / PER_PAGE));
+    if (state.page > totalPages) state.page = totalPages;
+    if (state.page < 1) state.page = 1;
+    const start = (state.page - 1) * PER_PAGE;
+    const pageItems = list.slice(start, start + PER_PAGE);
+    els.grid.replaceChildren(...pageItems.map(card));
     els.empty.hidden = list.length > 0;
-    els.count.textContent = list.length === projects.length
-      ? `Showing all ${list.length} projects` : `Showing ${list.length} of ${projects.length} projects`;
+    renderPagination(list.length, totalPages);
+    if (list.length === 0) {
+      els.count.textContent = `Showing 0 of ${projects.length} projects`;
+    } else if (totalPages > 1) {
+      els.count.textContent = `Showing ${start + 1}–${start + pageItems.length} of ${list.length} projects`;
+    } else {
+      els.count.textContent = list.length === projects.length
+        ? `Showing all ${list.length} projects` : `Showing ${list.length} of ${projects.length} projects`;
+    }
     els.search.value = state.q;
     els.sort.value = state.sort;
     syncURL();
@@ -311,6 +368,7 @@
     if (state.status !== 'All') p.set('status', state.status);
     if (state.sort !== 'updated') p.set('sort', state.sort);
     if (state.view !== 'overview') p.set('view', state.view);
+    if (state.page > 1) p.set('page', String(state.page));
     const qs = p.toString();
     history.replaceState(null, '', qs ? `?${qs}` : location.pathname);
   }
@@ -397,6 +455,7 @@
     const b = e.target.closest('[data-type]');
     if (!b) return;
     state.type = b.dataset.type;
+    state.page = 1;
     applyView('projects');
     render();
   });
@@ -404,6 +463,7 @@
   // ---------- Filter events ----------
   function setStatus(value) {
     state.status = state.status === value ? 'All' : value;
+    state.page = 1;
     if (state.view === 'analytics' || state.view === 'activity') applyView('projects');
     render();
   }
@@ -413,10 +473,21 @@
   if (els.statusFilters) els.statusFilters.addEventListener('click', (e) => { const b = e.target.closest('[data-status]'); if (b) setStatus(b.dataset.status); });
   els.refresh.addEventListener('click', () => { showSkeletons(); load(true); });
   let t;
-  els.search.addEventListener('input', () => { clearTimeout(t); t = setTimeout(() => { state.q = els.search.value.trim(); render(); }, 140); });
-  els.sort.addEventListener('change', () => { state.sort = VALID_SORTS.includes(els.sort.value) ? els.sort.value : 'updated'; render(); });
-  els.types.addEventListener('click', (e) => { const b = e.target.closest('[data-type]'); if (b) { state.type = b.dataset.type; render(); } });
-  els.reset.addEventListener('click', () => { clearTimeout(t); Object.assign(state, { q: '', type: 'All', status: 'All' }); render(); });
+  els.search.addEventListener('input', () => { clearTimeout(t); t = setTimeout(() => { state.q = els.search.value.trim(); state.page = 1; render(); }, 140); });
+  els.sort.addEventListener('change', () => { state.sort = VALID_SORTS.includes(els.sort.value) ? els.sort.value : 'updated'; state.page = 1; render(); });
+  els.types.addEventListener('click', (e) => { const b = e.target.closest('[data-type]'); if (b) { state.type = b.dataset.type; state.page = 1; render(); } });
+  els.reset.addEventListener('click', () => { clearTimeout(t); Object.assign(state, { q: '', type: 'All', status: 'All', page: 1 }); render(); });
+  els.pagination.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-page]');
+    if (!b || b.disabled) return;
+    const next = Number.parseInt(b.dataset.page, 10);
+    if (!Number.isFinite(next) || next === state.page) return;
+    state.page = next;
+    render();
+    if (els.projectsSection && els.projectsSection.getBoundingClientRect().top < 84) {
+      els.projectsSection.scrollIntoView({ behavior: REDUCED ? 'auto' : 'smooth', block: 'start' });
+    }
+  });
   document.addEventListener('keydown', (e) => {
     const active = document.activeElement;
     if (e.key === '/' && !e.ctrlKey && !e.metaKey && !e.altKey && active !== els.search && !/input|textarea|select/i.test(active?.tagName) && !active?.isContentEditable) {
@@ -429,6 +500,7 @@
         const hadQuery = Boolean(state.q || els.search.value);
         els.search.value = '';
         state.q = '';
+        state.page = 1;
         if (hadQuery) render();
         els.search.blur();
       }
@@ -444,6 +516,7 @@
   function showSkeletons(n = 6) {
     els.grid.innerHTML = '<div class="card card--skeleton"></div>'.repeat(n);
     els.empty.hidden = true;
+    els.pagination.hidden = true;
     els.count.textContent = 'Refreshing…';
     document.body.classList.add('is-loading');
   }
@@ -458,14 +531,15 @@
         if (!Array.isArray(data?.projects)) throw new Error('Invalid projects.json format');
         projects = data.projects
           .filter((p) => !p.hidden)
-          .map((p) => ({ ...p, name: p.name ?? '', status: p.status ?? 'No deploy', type: p.type ?? 'Other' }));
+          .map((p) => ({ ...p, name: p.name ?? '', status: normalizeStatus(p.status), type: p.type ?? 'Other' }));
         const types = new Set(projects.map((p) => p.type));
         if (state.type !== 'All' && !types.has(state.type)) state.type = 'All';
         if (!VALID_STATUSES.includes(state.status)) state.status = 'All';
         renderSubnav();
         toggleSubnav(state.view === 'projects');
         const live = projects.filter((p) => p.status === 'Live').length;
-        els.heroSub.textContent = `${projects.length} projects · ${live} live on the web · built by ${data.githubUser ?? 'me'}.`;
+        const completed = projects.filter((p) => p.status === 'Completed').length;
+        els.heroSub.textContent = `${projects.length} projects · ${live} live · ${completed} completed · built by ${data.githubUser ?? 'me'}.`;
         if (data.githubUser) els.profile.href = `https://github.com/${encodeURIComponent(data.githubUser)}`;
         const genTs = data.generated ? new Date(data.generated) : null;
         els.synced.textContent = genTs && !Number.isNaN(genTs.getTime())

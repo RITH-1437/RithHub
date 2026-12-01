@@ -378,7 +378,7 @@ body.is-loading :is(.kpi, .panel) { opacity: .55; }
 body.is-loading .card--skeleton { opacity: 1; }
 
 /* ---------- Projects ---------- */
-.projects-section { margin-top: 44px; animation: rise-in .7s both; animation-delay: .2s; }
+.projects-section { margin-top: 44px; scroll-margin-top: 84px; animation: rise-in .7s both; animation-delay: .2s; }
 .section-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
 .section-head h2 { margin: 0; font-size: 22px; font-weight: 750; letter-spacing: -.025em; }
 .section-sub { margin: 4px 0 0; font-size: 13px; color: var(--ink-3); }
@@ -460,6 +460,31 @@ mark { color: inherit; background: color-mix(in srgb, var(--ink) 12%, transparen
 .error { grid-column: 1 / -1; padding: 24px; border-radius: var(--radius); background: var(--glass); border: 1px solid var(--glass-border); color: var(--ink-2); }
 .error code { padding: 2px 6px; border-radius: var(--radius-xs); background: var(--soft); }
 
+/* ---------- Pagination ---------- */
+.pagination {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+  margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--stroke);
+}
+.pagination__info { font-size: 13px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.pagination__info strong { color: var(--ink); font-weight: 650; }
+.pagination__controls { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.page-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-width: 36px; height: 36px; padding: 0 11px;
+  border: 1px solid var(--glass-border); border-radius: var(--radius-sm);
+  background: var(--glass); color: var(--ink-2); font-size: 13px; font-weight: 600;
+  font-variant-numeric: tabular-nums; cursor: pointer;
+  transition: color .2s, background .2s, border-color .2s, transform .2s;
+}
+.page-btn svg { width: 14px; height: 14px; }
+.page-btn--prev svg { transform: rotate(180deg); }
+@media (hover: hover) and (pointer: fine) {
+  .page-btn:not(:disabled):not(.is-active):hover { color: var(--ink); background: var(--soft); border-color: color-mix(in srgb, var(--ink) 18%, transparent); transform: translateY(-1px); }
+}
+.page-btn.is-active { color: var(--on-accent); background: var(--accent); border-color: var(--accent); cursor: default; }
+.page-btn:disabled { opacity: .4; cursor: not-allowed; }
+.pagination__dots { display: inline-grid; place-items: center; min-width: 24px; height: 36px; font-size: 13px; color: var(--ink-3); }
+
 /* ---------- View switching ---------- */
 .main[data-view="projects"] :is(.hero, .kpis, .analytics) { display: none; }
 .main[data-view="projects"] .chips--status { display: flex; margin-bottom: 12px; }
@@ -538,6 +563,8 @@ mark { color: inherit; background: color-mix(in srgb, var(--ink) 12%, transparen
   .brand__text { display: none; }
   .section-head { align-items: flex-start; flex-direction: column; gap: 12px; }
   .sort { align-self: flex-end; }
+  .pagination { justify-content: center; margin-top: 24px; padding-top: 18px; gap: 12px; }
+  .pagination__info { width: 100%; text-align: center; }
 }
 @media (max-width: 480px) {
   .panel--flow { padding: 18px; }
@@ -553,6 +580,7 @@ mark { color: inherit; background: color-mix(in srgb, var(--ink) 12%, transparen
   .sort select { height: 40px; }
   .icon-btn { width: 42px; height: 42px; }
   .nav__item { min-height: 42px; }
+  .page-btn { min-width: 40px; height: 40px; }
 }
 @media (max-height: 500px) and (orientation: landscape) {
   .topbar { height: 54px; min-height: 54px; }
@@ -560,11 +588,11 @@ mark { color: inherit; background: color-mix(in srgb, var(--ink) 12%, transparen
 }
 
 /* ---------- Reduced motion: keep the look, drop the movement ---------- */
-body.theme-switching :is(.sidebar, .topbar, .panel, .kpi, .card, .chip, .btn, .source-card, .search, .sync-pill) { transition: background .35s ease, border-color .35s ease, color .35s ease, box-shadow .35s ease; }
+body.theme-switching :is(.sidebar, .topbar, .panel, .kpi, .card, .chip, .btn, .source-card, .search, .sync-pill, .page-btn) { transition: background .35s ease, border-color .35s ease, color .35s ease, box-shadow .35s ease; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
-  :is(.nav__item, .icon-btn, .btn, .kpi, .flow-node, .chip, .card):hover,
+  :is(.nav__item, .icon-btn, .btn, .kpi, .flow-node, .chip, .card, .page-btn):hover,
   .card:hover .card__media img { transform: none !important; }
   .orb { display: none; }
   .card__shine { display: none; }
