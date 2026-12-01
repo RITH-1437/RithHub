@@ -392,7 +392,7 @@
       "github": "https://github.com/RITH-1437/Trading-discipline",
       "live": "https://rith-1437.github.io/Trading-discipline/",
       "status": "Live",
-      "thumbnail": "",
+      "thumbnail": "thumbnails/trading-discipline.png",
       "updated": "2026-11-30T23:48:52+07:00",
       "private": false
     },
@@ -644,7 +644,7 @@
       "id": "cicd-node-app",
       "folder": "",
       "name": "Cicd Node App",
-      "description": "",
+      "description": "Simple Node.js (Express) app designed for an AWS CI/CD lab using GitHub, CodePipeline, CodeBuild, and CodeDeploy to EC2.",
       "type": "Static",
       "tech": [
         "HTML",
@@ -678,7 +678,7 @@
       "id": "bot-services",
       "folder": "",
       "name": "Bot Services",
-      "description": "A small, production-ready Telegram bot that posts a public welcome message when new",
+      "description": "A small, production-ready Telegram bot that posts a public welcome message when new members join a group, with @username or safe mention fallback.",
       "type": "Bot",
       "tech": [
         "TypeScript",
@@ -688,7 +688,7 @@
       "github": "https://github.com/RITH-1437/bot-services",
       "live": "https://2brothers-services.vercel.app/",
       "status": "Live",
-      "thumbnail": "https://2brothers-services.vercel.app/opengraph-image?6aefcf0e6013088c",
+      "thumbnail": "thumbnails/bot-services.png",
       "updated": "2026-09-26T18:30:35Z",
       "private": false
     },
@@ -696,7 +696,7 @@
       "id": "file-extension",
       "folder": "",
       "name": "File Extension",
-      "description": "This mini project is used to test different file names and check if they are valid or not. It mainly focuses on  all types files, trying cases like normal names, missing…",
+      "description": "File Extension Security Analyzer: tests file names and formats against validation rules and regular expressions.",
       "type": "Static",
       "tech": [
         "Java"
@@ -704,7 +704,7 @@
       "github": "https://github.com/RITH-1437/File_Extension",
       "live": "https://rith-1437.github.io/File_Extension/",
       "status": "Live",
-      "thumbnail": "",
+      "thumbnail": "thumbnails/file-extension.png",
       "updated": "2025-11-20T07:15:10Z",
       "private": false
     },
@@ -733,7 +733,7 @@
       "id": "typing-master",
       "folder": "",
       "name": "Typing Master",
-      "description": "",
+      "description": "Interactive typing speed and accuracy practice web app (TypingMaster).",
       "type": "Static",
       "tech": [
         "HTML",
@@ -743,7 +743,7 @@
       "github": "https://github.com/RITH-1437/typing_master",
       "live": "https://rith-1437.github.io/typing_master/",
       "status": "Live",
-      "thumbnail": "",
+      "thumbnail": "thumbnails/typing-master.png",
       "updated": "2025-06-21T07:09:14Z",
       "private": false
     }

@@ -150,6 +150,7 @@
           </div>
           <div class="hero__meta">
             <span class="sync-pill" id="sync-pill"><span class="dot dot--live" id="sync-dot"></span><span id="synced">Syncing…</span></span>
+            <button class="btn btn--glass" id="hero-export-report" type="button" title="Export Markdown / CSV / JSON report"><span>Export report</span></button>
             <button class="btn btn--glass" id="hero-new-project" type="button"><svg aria-hidden="true"><use href="#i-plus" /></svg><span>New project</span></button>
             <a class="btn btn--glass" id="profile-link" href="https://github.com/RITH-1437" target="_blank" rel="noopener">
               <svg aria-hidden="true"><use href="#i-github" /></svg><span>GitHub</span>
@@ -187,6 +188,16 @@
           <div class="panel panel--progress">
             <div class="panel__head"><h2>Project progress</h2><span class="panel__meta">active &amp; tracked</span></div>
             <ul class="bars" id="progress-bars"></ul>
+          </div>
+
+          <div class="panel panel--statuses">
+            <div class="panel__head"><h2>Status distribution</h2><span class="panel__meta">all 9 states</span></div>
+            <ul class="bars" id="all-status-bars"></ul>
+          </div>
+
+          <div class="panel panel--workload">
+            <div class="panel__head"><h2>Team workload</h2><span class="panel__meta">by assignee</span></div>
+            <ul class="bars" id="workload-bars"></ul>
           </div>
 
           <div class="panel panel--tech">
@@ -308,6 +319,10 @@
                   <option value="status">Status</option>
                 </select>
               </label>
+              <div class="seg-toggle" role="group" aria-label="Projects layout">
+                <button class="seg-toggle__btn is-active" type="button" data-proj-layout="grid" aria-pressed="true">Cards</button>
+                <button class="seg-toggle__btn" type="button" data-proj-layout="table" aria-pressed="false">Table</button>
+              </div>
             </div>
           </div>
           <div class="chips chips--status" id="status-filters" role="group" aria-label="Filter by deployment status">
@@ -393,5 +408,6 @@
       <div class="modal__body" id="modal-body"></div>
     </div>
   </div>
+  <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
 </body>
 </html>

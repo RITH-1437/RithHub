@@ -436,6 +436,51 @@
     return alerts.sort((a, b) => (sevRank[a.severity] ?? 9) - (sevRank[b.severity] ?? 9) || String(b.date).localeCompare(String(a.date)));
   }
 
+  function generateMarkdownReport(projects, stats, alerts, now = new Date()) {
+    const today = todayStr(now);
+    const lines = [
+      `# RithHub Project Monitoring Report (${today})`,
+      '',
+      '## Executive Summary',
+      `- **Total Projects:** ${stats.totalProjects} (${stats.activeProjects} active, ${stats.completedProjects} completed, ${stats.onHoldProjects} on hold)`,
+      `- **Projects At Risk / Overdue:** ${stats.atRiskProjects} at risk, ${stats.overdueProjects} overdue`,
+      `- **Tasks:** ${stats.completedTasks}/${stats.totalTasks} completed (${stats.pendingTasks} pending)`,
+      `- **Overall Completion:** ${stats.overallCompletion}%`,
+      '',
+      '## Active Alerts & Risks',
+    ];
+    const openAlerts = alerts.filter((a) => !a.acknowledged);
+    if (openAlerts.length) {
+      for (const a of openAlerts.slice(0, 20)) {
+        lines.push(`- **[${a.severity.toUpperCase()}] ${a.title}**: ${a.message}`);
+      }
+    } else {
+      lines.push('- No active unacknowledged alerts.');
+    }
+    lines.push('', '## Project Portfolio', '| Project | Category | Status | Health | Progress | Deadline | Tasks |', '|---|---|---|---|---|---|---|');
+    for (const p of projects) {
+      const h = p._health || evaluateProjectHealth(p, now);
+      const doneT = (p.tasks || []).filter((t) => t.status === 'Completed').length;
+      lines.push(`| ${p.name} | ${p.category} | ${p.status} | ${h.health} | ${p.progress}% | ${p.deadline || '—'} | ${doneT}/${(p.tasks || []).length} |`);
+    }
+    return lines.join('\n') + '\n';
+  }
+
+  function generateProjectsCsv(projects, now = new Date()) {
+    const csvEsc = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+    const header = ['ID', 'Name', 'Category', 'Owner', 'Priority', 'Status', 'Health', 'Progress%', 'StartDate', 'Deadline', 'TasksTotal', 'TasksDone', 'Milestones', 'LiveURL', 'GitHubURL'].join(',');
+    const rows = projects.map((p) => {
+      const h = p._health || evaluateProjectHealth(p, now);
+      const doneT = (p.tasks || []).filter((t) => t.status === 'Completed').length;
+      return [
+        p.id, p.name, p.category, p.owner, p.priority, p.status, h.health, p.progress,
+        p.startDate || '', p.deadline || '', (p.tasks || []).length, doneT, (p.milestones || []).length,
+        p.live || '', p.github || '',
+      ].map(csvEsc).join(',');
+    });
+    return [header, ...rows].join('\n') + '\n';
+  }
+
   RithHub.Monitoring = {
     HEALTH_RULES,
     todayStr,
@@ -443,5 +488,7 @@
     evaluateProjectHealth,
     computeOverviewStats,
     generateAlerts,
+    generateMarkdownReport,
+    generateProjectsCsv,
   };
 })();

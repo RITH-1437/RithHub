@@ -1,8 +1,8 @@
 {
   "name": "rithhub-dashboard",
-  "version": "1.1.0",
+  "version": "2.0.0",
   "private": true,
-  "description": "Glassmorphic control center for all RithHub projects. Plain static site: HTML + CSS + JS + projects.json.",
+  "description": "Centralized Project Monitoring Dashboard for all RithHub projects. Plain static site: HTML + CSS + JS + projects.json.",
   "type": "module",
   "scripts": {
     "build": "node scripts/build.mjs",

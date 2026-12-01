@@ -3,8 +3,8 @@
 (() => {
   const RithHub = (window.RithHub = window.RithHub || {});
   const { Schema, ProjectRepository, LocalStorageAdapter } = RithHub;
-  const { evaluateProjectHealth, computeOverviewStats, generateAlerts, HEALTH_RULES, todayStr } = RithHub.Monitoring;
-  const { renderHealthChart, renderTaskCompletionChart, renderProjectProgressList, renderGanttTimeline } = RithHub.Charts;
+  const { evaluateProjectHealth, computeOverviewStats, generateAlerts, generateMarkdownReport, generateProjectsCsv, HEALTH_RULES, todayStr } = RithHub.Monitoring;
+  const { renderHealthChart, renderTaskCompletionChart, renderProjectProgressList, renderGanttTimeline, renderAllStatusChart, renderTeamWorkloadChart } = RithHub.Charts;
 
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -16,7 +16,8 @@
     kpis: $('#kpis'), donut: $('#donut'), donutTotal: $('#donut-total'),
     segs: $$('.donut__seg', $('#donut')), legend: $('#legend'),
     healthChart: $('#health-chart'), taskCompletionChart: $('#task-completion-chart'),
-    progressBars: $('#progress-bars'), bars: $('#bars'), timeline: $('#timeline'),
+    progressBars: $('#progress-bars'), allStatusBars: $('#all-status-bars'), workloadBars: $('#workload-bars'),
+    bars: $('#bars'), timeline: $('#timeline'),
     timelineOverview: $('#timeline-overview'), activityTypeFilter: $('#activity-type-filter'),
     openFullTimeline: $('#open-full-timeline'), btnViewRules: $('#btn-view-rules'),
     analyticsEmpty: $('#analytics-empty'),
@@ -28,13 +29,13 @@
     projectsSection: $('#projects'),
     viewTasks: $('#view-tasks'), viewTimeline: $('#view-timeline'), viewAlerts: $('#view-alerts'), viewProject: $('#view-project'),
     theme: $('#theme-toggle'), tpl: $('#card-tpl'), refresh: $('#refresh'), flow: $('#flow'), flowBar: $('#flow-bar'),
-    btnNewProject: $('#btn-new-project'), heroNewProject: $('#hero-new-project'),
+    btnNewProject: $('#btn-new-project'), heroNewProject: $('#hero-new-project'), heroExportReport: $('#hero-export-report'),
     bellToggle: $('#bell-toggle'), bellBadge: $('#bell-badge'), alertPopover: $('#alert-popover'),
     navTasksCount: $('#nav-tasks-count'), navAlertsCount: $('#nav-alerts-count'), quickRiskCount: $('#quick-risk-count'),
     demoBanner: $('#demo-banner'), bannerDataBtn: $('#banner-data-btn'), bannerClearDemo: $('#banner-clear-demo'),
     openDataModal: $('#open-data-modal'), storageBadge: $('#storage-badge'),
     modalBackdrop: $('#modal-backdrop'), modalDialog: $('#modal-dialog'), modalTitle: $('#modal-title'),
-    modalBody: $('#modal-body'), modalClose: $('#modal-close'),
+    modalBody: $('#modal-body'), modalClose: $('#modal-close'), toastRegion: $('#toast-region'),
   };
 
   const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -83,6 +84,8 @@
       taskPriority: p.get('tPrio') ?? 'All',
       taskProject: p.get('tProj') ?? 'All',
       taskSort: p.get('tSort') ?? 'dueDate',
+      taskLayout: p.get('tLayout') === 'board' ? 'board' : 'table',
+      projLayout: p.get('pLayout') === 'table' ? 'table' : 'grid',
       alertCat: p.get('aCat') ?? 'All',
     };
   }
@@ -93,6 +96,24 @@
   let donutFrame = 0;
   let kpiSettleTimer = 0;
   const countFrames = new Set();
+
+  function showToast(msg) {
+    if (!els.toastRegion) return;
+    const node = document.createElement('div');
+    node.className = 'toast';
+    node.textContent = msg;
+    els.toastRegion.appendChild(node);
+    setTimeout(() => node.remove(), 2800);
+  }
+
+  function downloadFile(filename, text, mime = 'text/plain;charset=utf-8') {
+    const blob = new Blob([text], { type: mime });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = filename;
+    a.click();
+    URL.revokeObjectURL(a.href);
+  }
 
   // ---------- Helpers ----------
   const norm = (s) => (s ?? '').toString().toLowerCase();
@@ -224,6 +245,8 @@
     if (state.taskPriority !== 'All') p.set('tPrio', state.taskPriority);
     if (state.taskProject !== 'All') p.set('tProj', state.taskProject);
     if (state.taskSort !== 'dueDate') p.set('tSort', state.taskSort);
+    if (state.taskLayout !== 'table') p.set('tLayout', state.taskLayout);
+    if (state.projLayout !== 'grid') p.set('pLayout', state.projLayout);
     if (state.alertCat !== 'All') p.set('aCat', state.alertCat);
     const qs = p.toString();
     const nextUrl = qs ? `?${qs}` : location.pathname;
@@ -403,6 +426,8 @@
     renderHealthChart(els.healthChart, stats.healthMap, visible.length);
     renderTaskCompletionChart(els.taskCompletionChart, stats);
     renderProjectProgressList(els.progressBars, visible);
+    renderAllStatusChart(els.allStatusBars, stats.statusMap, visible.length);
+    renderTeamWorkloadChart(els.workloadBars, visible);
 
     // Top technologies
     const tech = new Map();
@@ -653,6 +678,36 @@
       </tr>`;
     }).join('');
 
+    const boardHtml = Schema.TASK_STATUSES.map((colStatus) => {
+      const colTasks = filtered.filter((t) => t.status === colStatus);
+      return `<div class="kanban__col">
+        <div class="kanban__head"><span>${escapeHTML(colStatus)}</span><span class="badge">${colTasks.length}</span></div>
+        <div class="kanban__cards">
+          ${colTasks.length ? colTasks.map((t) => {
+            const isOverdue = t.status !== 'Completed' && t.dueDate && t.dueDate < today;
+            const statusSel = Schema.TASK_STATUSES
+              .map((s) => `<option value="${escapeHTML(s)}"${t.status === s ? ' selected' : ''}>${escapeHTML(s)}</option>`)
+              .join('');
+            return `<article class="kanban__card">
+              <div class="kanban__card-title">${highlight(t.title, state.q)}</div>
+              <div class="kanban__card-meta">
+                <button class="link-btn js-open-project" type="button" data-project-id="${escapeHTML(t.projectId)}">${escapeHTML(t.projectName)}</button>
+                <span class="prio-pill prio-pill--${escapeHTML(t.priority)}">${escapeHTML(t.priority)}</span>
+              </div>
+              <div class="kanban__card-meta">
+                <span>${escapeHTML(t.assignee)}</span>
+                <span class="${isOverdue ? 'overdue-text' : ''}">${escapeHTML(t.dueDate || 'No due date')}</span>
+              </div>
+              <div class="kanban__card-foot">
+                <select class="select-sm js-task-status" data-project-id="${escapeHTML(t.projectId)}" data-task-id="${escapeHTML(t.id)}" aria-label="Move ${escapeHTML(t.title)}">${statusSel}</select>
+                <button class="btn btn--ghost btn--sm js-edit-task" type="button" data-project-id="${escapeHTML(t.projectId)}" data-task-id="${escapeHTML(t.id)}">Edit</button>
+              </div>
+            </article>`;
+          }).join('') : '<span class="muted-note">Empty</span>'}
+        </div>
+      </div>`;
+    }).join('');
+
     els.viewTasks.innerHTML = `
       <div class="view-head">
         <div>
@@ -660,6 +715,10 @@
           <p>${allTasks.length} total tasks across ${scopedProjects.length} projects · ${filtered.length} shown</p>
         </div>
         <div class="toolbar">
+          <div class="seg-toggle" role="group" aria-label="Task layout">
+            <button class="seg-toggle__btn${state.taskLayout === 'table' ? ' is-active' : ''}" type="button" data-task-layout="table" aria-pressed="${state.taskLayout === 'table'}">Table</button>
+            <button class="seg-toggle__btn${state.taskLayout === 'board' ? ' is-active' : ''}" type="button" data-task-layout="board" aria-pressed="${state.taskLayout === 'board'}">Board</button>
+          </div>
           <label class="sort"><span>Status</span><select id="t-filter-status">${statusOptions}</select></label>
           <label class="sort"><span>Priority</span><select id="t-filter-prio">${prioOptions}</select></label>
           <label class="sort"><span>Project</span><select id="t-filter-proj"><option value="All">All projects</option>${projOptions}</select></label>
@@ -673,18 +732,21 @@
           <button class="btn btn--primary btn--sm" id="btn-add-task-global" type="button"><svg aria-hidden="true"><use href="#i-plus" /></svg><span>Add task</span></button>
         </div>
       </div>
-      ${filtered.length ? `
-        <div class="table-wrap">
+      ${filtered.length ? (state.taskLayout === 'board'
+        ? `<div class="kanban">${boardHtml}</div>`
+        : `<div class="table-wrap">
           <table class="data-table">
             <thead><tr><th>Task</th><th>Project</th><th>Assignee</th><th>Priority</th><th>Status</th><th>Due Date</th><th>Actions</th></tr></thead>
             <tbody>${rowsHtml}</tbody>
           </table>
-        </div>` : `
+        </div>`) : `
         <div class="empty">
           <span class="empty__icon"><svg aria-hidden="true"><use href="#i-task" /></svg></span>
           <p>No tasks match the current filters.</p>
           <button class="btn btn--primary" id="btn-clear-task-filters" type="button">Reset task filters</button>
         </div>`}`;
+
+    $$('[data-task-layout]', els.viewTasks).forEach((b) => b.addEventListener('click', () => { state.taskLayout = b.dataset.taskLayout; render(); }));
 
     $('#t-filter-status')?.addEventListener('change', (e) => { state.taskStatus = e.target.value; render(); });
     $('#t-filter-prio')?.addEventListener('change', (e) => { state.taskPriority = e.target.value; render(); });
@@ -1092,9 +1154,11 @@
         };
         if (isEdit) {
           repo.updateProject(p.id, payload);
+          showToast(`Updated "${payload.name}"`);
         } else {
           const created = repo.createProject(payload);
           state.projectId = created.id;
+          showToast(`Created project "${created.name}"`);
         }
         closeModal();
         refreshFromRepo();
@@ -1143,8 +1207,8 @@
           tags: $('#tf-tags', body).value.split(',').map((s) => s.trim()).filter(Boolean),
           dependencies: deps,
         };
-        if (isEdit) repo.updateTask(projId, t.id, payload);
-        else repo.addTask(selectedProjId, payload);
+        if (isEdit) { repo.updateTask(projId, t.id, payload); showToast(`Saved task "${payload.title}"`); }
+        else { repo.addTask(selectedProjId, payload); showToast(`Added task "${payload.title}"`); }
         closeModal();
         refreshFromRepo();
       });
@@ -1184,6 +1248,46 @@
         closeModal();
         refreshFromRepo();
       });
+    });
+  }
+
+  function openExportReportModal() {
+    const activeList = allProjects.filter((p) => !p.archived);
+    const stats = computeOverviewStats(activeList);
+    openModal('Export Monitoring Reports', `
+      <p style="margin:0;color:var(--ink-2)">Generate an offline snapshot of your ${activeList.length} active projects, health evaluations, tasks, and alerts.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button class="btn btn--primary btn--sm" id="exp-md" type="button">Download Markdown Report (.md)</button>
+        <button class="btn btn--glass btn--sm" id="exp-csv" type="button">Download Portfolio CSV (.csv)</button>
+        <button class="btn btn--ghost btn--sm" id="exp-json" type="button">Download Full JSON Backup (.json)</button>
+      </div>`, (body) => {
+      $('#exp-md', body).addEventListener('click', () => {
+        downloadFile(`rithhub-report-${todayStr()}.md`, generateMarkdownReport(activeList, stats, cachedAlerts), 'text/markdown;charset=utf-8');
+        showToast('Exported Markdown status report');
+        closeModal();
+      });
+      $('#exp-csv', body).addEventListener('click', () => {
+        downloadFile(`rithhub-projects-${todayStr()}.csv`, generateProjectsCsv(activeList), 'text/csv;charset=utf-8');
+        showToast('Exported Projects CSV');
+        closeModal();
+      });
+      $('#exp-json', body).addEventListener('click', () => {
+        downloadFile(`rithhub-backup-${todayStr()}.json`, repo.exportState(), 'application/json');
+        showToast('Exported JSON backup');
+        closeModal();
+      });
+    });
+  }
+
+  function openShortcutsModal() {
+    openModal('Keyboard Shortcuts', `
+      <ul class="rules-list">
+        <li><strong><kbd>/</kbd></strong><small>Focus the global search bar</small></li>
+        <li><strong><kbd>Esc</kbd></strong><small>Close modal / popover / mobile drawer, or clear search</small></li>
+        <li><strong><kbd>?</kbd></strong><small>Open this keyboard shortcuts guide</small></li>
+      </ul>
+      <div class="modal__foot"><button class="btn btn--primary" type="button" id="ks-ok">Close</button></div>`, (b) => {
+      $('#ks-ok', b).addEventListener('click', closeModal);
     });
   }
 
@@ -1271,7 +1375,33 @@
     const start = (state.page - 1) * PER_PAGE;
     const pageItems = list.slice(start, start + PER_PAGE);
 
-    els.grid.replaceChildren(...pageItems.map(card));
+    $$('[data-proj-layout]').forEach((b) => {
+      const active = b.dataset.projLayout === state.projLayout;
+      b.classList.toggle('is-active', active);
+      b.setAttribute('aria-pressed', String(active));
+    });
+
+    if (state.projLayout === 'table' && pageItems.length) {
+      els.grid.className = 'table-wrap';
+      const rows = pageItems.map((p) => {
+        const h = p._health || evaluateProjectHealth(p);
+        const doneT = p.tasks.filter((t) => t.status === 'Completed').length;
+        return `<tr>
+          <td><button class="link-btn js-open-project" type="button" data-project-id="${escapeHTML(p.id)}">${highlight(p.name, state.q)}</button></td>
+          <td>${escapeHTML(p.category)}</td>
+          <td><span class="prio-pill prio-pill--${escapeHTML(p.priority)}">${escapeHTML(p.priority)}</span></td>
+          <td>${escapeHTML(p.status)}</td>
+          <td><span class="health-pill health-pill--${h.cls}">${escapeHTML(h.health)}</span></td>
+          <td>${p.progress}%</td>
+          <td class="${h.isOverdue ? 'overdue-text' : ''}">${escapeHTML(p.deadline || '—')}</td>
+          <td>${p.tasks.length ? `${doneT}/${p.tasks.length}` : '—'}</td>
+        </tr>`;
+      }).join('');
+      els.grid.innerHTML = `<table class="data-table"><thead><tr><th>Project</th><th>Category</th><th>Priority</th><th>Status</th><th>Health</th><th>Progress</th><th>Deadline</th><th>Tasks</th></tr></thead><tbody>${rows}</tbody></table>`;
+    } else {
+      els.grid.className = 'grid';
+      els.grid.replaceChildren(...pageItems.map(card));
+    }
     if (!animate) pulseSwap(els.grid);
     els.empty.hidden = list.length > 0;
     renderPagination(list.length, totalPages);
@@ -1454,6 +1584,15 @@
     const openProj = e.target.closest('.js-open-project');
     if (openProj) { openProjectDetail(openProj.dataset.projectId); return; }
 
+    const filterMon = e.target.closest('.js-filter-mon-status');
+    if (filterMon) {
+      state.monStatus = filterMon.dataset.monStatus;
+      state.page = 1;
+      applyView('projects');
+      render();
+      return;
+    }
+
     const alertOpen = e.target.closest('.js-alert-open');
     if (alertOpen) {
       els.alertPopover.hidden = true;
@@ -1530,17 +1669,25 @@
 
   els.btnNewProject?.addEventListener('click', () => openProjectModal());
   els.heroNewProject?.addEventListener('click', () => openProjectModal());
+  els.heroExportReport?.addEventListener('click', openExportReportModal);
+  $$('[data-proj-layout]').forEach((b) => b.addEventListener('click', () => { state.projLayout = b.dataset.projLayout; render(); }));
   els.openFullTimeline?.addEventListener('click', () => { applyView('timeline'); render(); });
   els.btnViewRules?.addEventListener('click', openHealthRulesModal);
   els.openDataModal?.addEventListener('click', openDataModal);
   els.bannerDataBtn?.addEventListener('click', openDataModal);
-  els.bannerClearDemo?.addEventListener('click', () => { repo.clearDemoData(); refreshFromRepo(); });
+  els.bannerClearDemo?.addEventListener('click', () => { repo.clearDemoData(); showToast('Demo monitoring data cleared'); refreshFromRepo(); });
   els.modalClose?.addEventListener('click', closeModal);
   els.modalBackdrop?.addEventListener('click', (e) => { if (e.target === els.modalBackdrop) closeModal(); });
 
   document.addEventListener('keydown', (e) => {
     const active = document.activeElement;
-    if (e.key === '/' && !e.ctrlKey && !e.metaKey && !e.altKey && active !== els.search && !/input|textarea|select/i.test(active?.tagName) && !active?.isContentEditable) {
+    const inInput = /input|textarea|select/i.test(active?.tagName) || active?.isContentEditable;
+    if (e.key === '?' && !e.ctrlKey && !e.metaKey && !inInput) {
+      e.preventDefault();
+      openShortcutsModal();
+      return;
+    }
+    if (e.key === '/' && !e.ctrlKey && !e.metaKey && !e.altKey && active !== els.search && !inInput) {
       e.preventDefault();
       els.search.focus();
     }

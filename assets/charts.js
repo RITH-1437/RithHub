@@ -232,10 +232,69 @@
       </div>`;
   }
 
+  function renderAllStatusChart(el, statusMap, total) {
+    if (!el) return;
+    const denom = total || 1;
+    const statuses = RithHub.Schema.PROJECT_STATUSES;
+    const clsFor = (s) => {
+      if (s === 'On Track' || s === 'Completed') return 'healthy';
+      if (s === 'At Risk') return 'risk';
+      if (s === 'Delayed') return 'critical';
+      if (s === 'In Progress' || s === 'Planning' || s === 'Not Started') return 'todo';
+      return 'paused';
+    };
+    el.innerHTML = statuses.map((s) => {
+      const n = statusMap[s] ?? 0;
+      const pct = Math.round((n / denom) * 100);
+      return `<li>
+        <div class="bar__top">
+          <button class="bar__link js-filter-mon-status" type="button" data-mon-status="${esc(s)}">${esc(s)}</button>
+          <span class="bar__meta"><b>${n}</b><span class="bar__n">(${pct}%)</span></span>
+        </div>
+        <div class="bar__track"><span class="bar__fill bar__fill--${clsFor(s)}" style="width:${pct}%"></span></div>
+      </li>`;
+    }).join('');
+  }
+
+  function renderTeamWorkloadChart(el, projects) {
+    if (!el) return;
+    const byPerson = new Map();
+    const today = RithHub.Monitoring.todayStr();
+    for (const p of projects) {
+      for (const t of p.tasks || []) {
+        const name = t.assignee || 'Unassigned';
+        if (!byPerson.has(name)) byPerson.set(name, { name, total: 0, done: 0, risk: 0 });
+        const row = byPerson.get(name);
+        row.total++;
+        if (t.status === 'Completed') row.done++;
+        else if (t.status === 'Blocked' || (t.dueDate && t.dueDate < today)) row.risk++;
+      }
+    }
+    const list = [...byPerson.values()].sort((a, b) => b.total - a.total || a.name.localeCompare(b.name)).slice(0, 7);
+    if (!list.length) {
+      el.innerHTML = '<li class="muted-note">No assigned tasks yet.</li>';
+      return;
+    }
+    const max = list[0]?.total || 1;
+    el.innerHTML = list.map((m) => {
+      const w = Math.round((m.total / max) * 100);
+      const cls = m.risk > 0 ? 'risk' : 'healthy';
+      return `<li>
+        <div class="bar__top">
+          <span class="bar__name">${esc(m.name)}</span>
+          <span class="bar__meta"><span>${m.done}/${m.total} done</span>${m.risk ? `<span class="health-pill health-pill--critical">${m.risk} risk</span>` : ''}</span>
+        </div>
+        <div class="bar__track"><span class="bar__fill bar__fill--${cls}" style="width:${w}%"></span></div>
+      </li>`;
+    }).join('');
+  }
+
   RithHub.Charts = {
     renderHealthChart,
     renderTaskCompletionChart,
     renderProjectProgressList,
     renderGanttTimeline,
+    renderAllStatusChart,
+    renderTeamWorkloadChart,
   };
 })();
