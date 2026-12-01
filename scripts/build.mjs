@@ -55,6 +55,7 @@ function tokenize(src, detectRegex) {
     if (mode === 'expr') {
       if (c === '/' && n === '/') { modes.push({ type: 'line' }); i += 2; continue; }
       if (c === '/' && n === '*') { modes.push({ type: 'block' }); i += 2; continue; }
+      if (detectRegex && c === '/' && isRegexStart()) { modes.push({ type: 'regex', inClass: false }); tokens.push({ type: 'raw', value: c }); i++; continue; }
       if (c === "'" || c === '"' || c === '`') { modes.push({ type: c === '`' ? 'template' : c === "'" ? 'single' : 'double' }); tokens.push({ type: 'raw', value: c }); i++; continue; }
       if (c === '{') { modes.at(-1).braces++; tokens.push({ type: 'code', value: c }); i++; continue; }
       if (c === '}') {

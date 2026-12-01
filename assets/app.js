@@ -108,11 +108,44 @@
 
   function downloadFile(filename, text, mime = 'text/plain;charset=utf-8') {
     const blob = new Blob([text], { type: mime });
+    const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
+    a.href = url;
     a.download = filename;
+    a.rel = 'noopener';
+    a.style.display = 'none';
+    document.body.appendChild(a);
     a.click();
-    URL.revokeObjectURL(a.href);
+    a.remove();
+    // Give the browser time to start the download before releasing the blob URL.
+    setTimeout(() => URL.revokeObjectURL(url), 1500);
+  }
+
+  const settleFrame = () => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+  const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+  function setButtonLoading(btn, loading, label = 'Loading…') {
+    if (!btn) return;
+    if (loading) {
+      if (!btn.dataset.idleHtml) btn.dataset.idleHtml = btn.innerHTML;
+      btn.disabled = true;
+      btn.classList.add('is-busy');
+      btn.setAttribute('aria-busy', 'true');
+      btn.innerHTML = `<span class="btn__spinner" aria-hidden="true"></span><span>${escapeHTML(label)}</span>`;
+    } else {
+      btn.disabled = false;
+      btn.classList.remove('is-busy');
+      btn.removeAttribute('aria-busy');
+      if (btn.dataset.idleHtml) { btn.innerHTML = btn.dataset.idleHtml; delete btn.dataset.idleHtml; }
+    }
+  }
+
+  function setExportStatus(node, text, loading = false) {
+    if (!node) return;
+    node.classList.toggle('is-loading', loading);
+    node.innerHTML = loading
+      ? `<span class="btn__spinner" aria-hidden="true"></span><span>${escapeHTML(text)}</span>`
+      : escapeHTML(text);
   }
 
   // ---------- Helpers ----------
@@ -1252,29 +1285,61 @@
   }
 
   function openExportReportModal() {
-    const activeList = allProjects.filter((p) => !p.archived);
-    const stats = computeOverviewStats(activeList);
+    const snapshot = () => {
+      const list = getScopedProjects().filter((p) => !p.archived);
+      return {
+        list,
+        stats: computeOverviewStats(list),
+        alerts: generateAlerts(list, repo.getAcknowledgedAlerts()),
+      };
+    };
+    const activeCount = getScopedProjects().filter((p) => !p.archived).length;
+
     openModal('Export Monitoring Reports', `
-      <p style="margin:0;color:var(--ink-2)">Generate an offline snapshot of your ${activeList.length} active projects, health evaluations, tasks, and alerts.</p>
+      <p style="margin:0;color:var(--ink-2)">Generate an offline snapshot of your ${activeCount} active projects, health evaluations, tasks, and alerts. Everything is generated locally in this browser.</p>
       <div style="display:flex;gap:10px;flex-wrap:wrap">
-        <button class="btn btn--primary btn--sm" id="exp-md" type="button">Download Markdown Report (.md)</button>
-        <button class="btn btn--glass btn--sm" id="exp-csv" type="button">Download Portfolio CSV (.csv)</button>
-        <button class="btn btn--ghost btn--sm" id="exp-json" type="button">Download Full JSON Backup (.json)</button>
-      </div>`, (body) => {
-      $('#exp-md', body).addEventListener('click', () => {
-        downloadFile(`rithhub-report-${todayStr()}.md`, generateMarkdownReport(activeList, stats, cachedAlerts), 'text/markdown;charset=utf-8');
-        showToast('Exported Markdown status report');
-        closeModal();
+        <button class="btn btn--primary btn--sm export-btn" id="exp-md" type="button">Download Markdown Report (.md)</button>
+        <button class="btn btn--glass btn--sm export-btn" id="exp-csv" type="button">Download Portfolio CSV (.csv)</button>
+        <button class="btn btn--ghost btn--sm export-btn" id="exp-json" type="button">Download Full JSON Backup (.json)</button>
+      </div>
+      <p class="muted-note export-status" id="exp-status" role="status" aria-live="polite">Ready to export.</p>`, (body) => {
+      const status = $('#exp-status', body);
+      const buttons = $$('.export-btn', body);
+
+      const runExport = async (btn, label, filename, mime, build, successMessage) => {
+        if (btn.disabled) return;
+        buttons.forEach((b) => { b.disabled = true; });
+        setButtonLoading(btn, true, 'Preparing…');
+        setExportStatus(status, label, true);
+        try {
+          // Let the loading state paint before the synchronous report generation starts.
+          await settleFrame();
+          await wait(350);
+          const { list, stats, alerts } = snapshot();
+          const content = build(list, stats, alerts);
+          setExportStatus(status, 'Preparing download…', true);
+          await settleFrame();
+          downloadFile(filename, content, mime);
+          showToast(`Exported ${successMessage}`);
+          closeModal();
+        } catch (err) {
+          setButtonLoading(btn, false);
+          buttons.forEach((b) => { b.disabled = false; });
+          setExportStatus(status, `Export failed: ${err.message || err}`);
+        }
+      };
+
+      $('#exp-md', body).addEventListener('click', (e) => {
+        runExport(e.currentTarget, 'Collecting projects, tasks and alerts…', `rithhub-report-${todayStr()}.md`, 'text/markdown;charset=utf-8',
+          (list, stats, alerts) => generateMarkdownReport(list, stats, alerts), 'Markdown status report');
       });
-      $('#exp-csv', body).addEventListener('click', () => {
-        downloadFile(`rithhub-projects-${todayStr()}.csv`, generateProjectsCsv(activeList), 'text/csv;charset=utf-8');
-        showToast('Exported Projects CSV');
-        closeModal();
+      $('#exp-csv', body).addEventListener('click', (e) => {
+        runExport(e.currentTarget, 'Collecting project portfolio data…', `rithhub-projects-${todayStr()}.csv`, 'text/csv;charset=utf-8',
+          (list) => generateProjectsCsv(list), 'Projects CSV');
       });
-      $('#exp-json', body).addEventListener('click', () => {
-        downloadFile(`rithhub-backup-${todayStr()}.json`, repo.exportState(), 'application/json');
-        showToast('Exported JSON backup');
-        closeModal();
+      $('#exp-json', body).addEventListener('click', (e) => {
+        runExport(e.currentTarget, 'Collecting local projects, tasks and activity…', `rithhub-backup-${todayStr()}.json`, 'application/json',
+          () => repo.exportState(), 'JSON backup');
       });
     });
   }
@@ -1306,13 +1371,22 @@
         <button class="btn btn--danger btn--sm" id="dm-reset" type="button">Reset all local edits</button>
       </div>
       <p class="muted-note" id="dm-msg" style="margin:0"></p>`, (body) => {
-      $('#dm-export', body).addEventListener('click', () => {
-        const blob = new Blob([repo.exportState()], { type: 'application/json' });
-        const a = document.createElement('a');
-        a.href = URL.createObjectURL(blob);
-        a.download = `rithhub-backup-${todayStr()}.json`;
-        a.click();
-        URL.revokeObjectURL(a.href);
+      const msg = $('#dm-msg', body);
+      $('#dm-export', body).addEventListener('click', async (e) => {
+        const btn = e.currentTarget;
+        setButtonLoading(btn, true, 'Preparing…');
+        setExportStatus(msg, 'Collecting local projects, tasks and activity…', true);
+        try {
+          await settleFrame();
+          await wait(250);
+          downloadFile(`rithhub-backup-${todayStr()}.json`, repo.exportState(), 'application/json');
+          showToast('Exported JSON backup');
+          setExportStatus(msg, 'Backup downloaded to your Downloads folder.');
+        } catch (err) {
+          setExportStatus(msg, `Export failed: ${err.message || err}`);
+        } finally {
+          setButtonLoading(btn, false);
+        }
       });
       $('#dm-import', body).addEventListener('change', async (e) => {
         const file = e.target.files?.[0];
@@ -1799,6 +1873,7 @@
   function load(animate, fetchRemote = false) {
     els.refresh.disabled = true;
     els.refresh.classList.add('is-busy');
+    setButtonLoading(els.heroExportReport, true, 'Loading data…');
     const bust = els.refresh.dataset.used ? `?t=${Date.now()}` : '';
     els.refresh.dataset.used = '1';
     fetch(`projects.json${bust}`, { cache: 'no-cache' })
@@ -1840,6 +1915,7 @@
         els.refresh.disabled = false;
         els.refresh.classList.remove('is-busy');
         document.body.classList.remove('is-loading');
+        setButtonLoading(els.heroExportReport, false);
       });
   }
 
