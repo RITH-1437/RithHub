@@ -90,7 +90,6 @@
     }
     return 'just now';
   }
-  function hashHue(str) { let h = 0; for (const c of str ?? '') h = (h * 31 + c.charCodeAt(0)) >>> 0; return h % 360; }
   function initials(name) {
     const s = name ?? '';
     const words = s.replace(/([a-z])([A-Z])/g, '$1 $2').replace(/[^\p{L}\p{N} ]/gu, ' ').split(/\s+/).filter(Boolean);
@@ -244,8 +243,6 @@
     const statusText = p.status ?? 'No deploy';
     const typeText = p.type ?? 'Other';
     node.style.setProperty('--i', i);
-    const hue = hashHue(name);
-    node.style.setProperty('--art', `hsl(${hue} 65% 52%)`);
     node.querySelector('.card__art span').textContent = initials(name);
 
     const img = node.querySelector('img');
