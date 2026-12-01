@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>RithHub · Redirecting…</title>
+  <script>
+    (() => {
+      const path = location.pathname;
+      const baseMatch = path.match(/^\/RithHub(?=\/|$)/i);
+      const base = baseMatch ? baseMatch[0] + '/' : '/';
+      const rel = path.slice(base.length).replace(/^\/+|\/+$/g, '');
+      const parts = rel ? rel.split('/') : [];
+      const views = new Set(['overview', 'projects', 'tasks', 'timeline', 'alerts', 'analytics', 'activity', 'project']);
+      const qs = new URLSearchParams(location.search);
+      if (parts[0] && views.has(parts[0].toLowerCase())) {
+        const v = parts[0].toLowerCase();
+        qs.set('view', v);
+        if (v === 'project' && parts[1]) qs.set('id', decodeURIComponent(parts[1]));
+      }
+      const query = qs.toString();
+      location.replace(base + (query ? '?' + query : '') + location.hash);
+    })();
+  </script>
+</head>
+<body>
+  <p>Redirecting to <a href="./">RithHub</a>…</p>
+</body>
+</html>

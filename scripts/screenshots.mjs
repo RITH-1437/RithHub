@@ -18,10 +18,17 @@ const DASH = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const FILE = path.join(DASH, 'projects.json');
 const THUMBS = path.join(DASH, 'thumbnails');
 const args = process.argv.slice(2);
-const ALL = args.includes('--all');
-const only = args.filter((a) => !a.startsWith('--'));
-// --wait=20000 gives slow sites (intro animations) more time before the shot; default 9s
-const rawWait = args.find((a) => a.startsWith('--wait='))?.split('=')[1];
+let ALL = false;
+let rawWait;
+const only = [];
+// --wait=20000 or --wait 20000 gives slow sites (intro animations) more time before the shot; default 9s
+for (let i = 0; i < args.length; i++) {
+  const a = args[i];
+  if (a === '--all') ALL = true;
+  else if (a.startsWith('--wait=')) rawWait = a.slice('--wait='.length);
+  else if (a === '--wait') rawWait = args[++i];
+  else if (!a.startsWith('--')) only.push(a);
+}
 const parsedWait = rawWait !== undefined ? Number(rawWait) : 9000;
 const WAIT = Number.isFinite(parsedWait) && parsedWait >= 0 ? parsedWait : 9000;
 
@@ -69,6 +76,7 @@ fs.mkdirSync(THUMBS, { recursive: true });
 const todo = data.projects.filter((p) => p.live && !p.hidden && (only.length ? only.includes(p.id) : ALL || !p.thumbnail));
 console.log(`Using ${path.basename(browser)} — ${todo.length} screenshot(s)`);
 
+let taken = 0;
 for (const p of todo) {
   const target = p.shotUrl || p.live; // shotUrl: optional page to capture instead of live
   if (!isValidTargetUrl(target)) {
@@ -82,10 +90,16 @@ for (const p of todo) {
   console.log(`  ${ok ? '✔' : '✘'} ${p.name}  ${target}`);
   if (ok) {
     fs.renameSync(tmpOut, out);
+    fs.rmSync(path.join(THUMBS, `${p.id}.webp`), { force: true });
     p.thumbnail = rel;
+    taken++;
   } else {
     fs.rmSync(tmpOut, { force: true }); // drop failed capture while preserving any existing thumbnail
   }
 }
-fs.writeFileSync(FILE, JSON.stringify(data, null, 2) + '\n');
-console.log('✔ projects.json updated');
+if (taken > 0) {
+  fs.writeFileSync(FILE, JSON.stringify(data, null, 2) + '\n');
+  console.log(`✔ projects.json updated (${taken} screenshot(s))`);
+} else {
+  console.log('No screenshots updated; projects.json unchanged');
+}

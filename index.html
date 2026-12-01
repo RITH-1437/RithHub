@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>RithHub · Project Control Center</title>
-  <meta name="description" content="A glassmorphic control center for all of RITH-1437's projects: live sites, GitHub repos, analytics and status at a glance." />
+  <title>RithHub · Project Monitoring Dashboard</title>
+  <meta name="description" content="Centralized project monitoring dashboard for RITH-1437: project health, tasks, milestones, timelines, alerts, and live deployments." />
   <meta name="color-scheme" content="light dark" />
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
   <script>
@@ -29,11 +29,24 @@
     <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3.5 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-    <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8L12 2Z" fill="currentColor"/><path d="m19 17 .8 2.2L22 20l-2.2.8L19 23l-.8-2.2L16 20l2.2-.8L19 17Z" fill="currentColor" opacity=".7"/></symbol>
     <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 12h18M12 3c2.5 2.6 3.7 5.7 3.7 9S14.5 18.4 12 21c-2.5-2.6-3.7-5.7-3.7-9S9.5 5.6 12 3Z" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
     <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5m8-10 5 5-5 5m-3-12-2 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-box" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7l9-5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M3 7l9 5 9-5M12 12v10" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
     <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 6.1M20 4v7h-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-task" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6l1.2 1.2L7.5 4.8M4 12l1.2 1.2L7.5 10.8M4 18l1.2 1.2L7.5 16.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 2v4M16 2v4M3 10h18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 9a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M10 20a2 2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3 2 20h20L12 3Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 10v4M12 17.5v.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-archive" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="4" rx="1" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 8v12h14V8M10 12h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4h11l-1.5 4L16 12H5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M2 20c0-3.3 3.1-5.5 7-5.5s7 2.2 7 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="17" cy="9" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M18 14.8c2.4.5 4 2.2 4 4.7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
   </svg>
 
   <!-- Animated ambient background: transform-only motion, GPU friendly. -->
@@ -41,14 +54,18 @@
     <span class="orb orb--1"></span><span class="orb orb--2"></span><span class="orb orb--3"></span><span class="orb orb--4"></span>
     <span class="ambient__grid"></span>
   </div>
+
+  <div class="sidebar-backdrop" id="sidebar-backdrop" hidden></div>
+
   <div class="app">
     <aside class="sidebar" id="sidebar" aria-label="Main navigation">
       <div class="sidebar__head">
         <a class="brand" href="./" aria-label="RithHub home">
           <span class="brand__mark"><svg aria-hidden="true"><use href="#i-logo" /></svg></span>
-          <span class="brand__text"><strong>RithHub</strong><span>Control center</span></span>
+          <span class="brand__text"><strong>RithHub</strong><span>Project Monitor</span></span>
         </a>
         <button class="sidebar__toggle" id="sidebar-toggle" type="button" aria-label="Collapse sidebar" aria-expanded="true" aria-controls="sidebar" title="Collapse / expand sidebar"><svg aria-hidden="true"><use href="#i-chevron" /></svg></button>
+        <button class="sidebar__close" id="sidebar-close" type="button" aria-label="Close navigation menu"><svg aria-hidden="true"><use href="#i-close" /></svg></button>
       </div>
 
       <p class="nav-label">Workspace</p>
@@ -56,67 +73,103 @@
         <button class="nav__item is-active" type="button" data-view="overview" aria-current="page"><svg aria-hidden="true"><use href="#i-grid" /></svg><span class="nav__label">Overview</span></button>
         <button class="nav__item" type="button" data-view="projects" aria-expanded="false" aria-controls="subnav-projects"><svg aria-hidden="true"><use href="#i-layer" /></svg><span class="nav__label">Projects</span><svg class="nav__caret" aria-hidden="true"><use href="#i-chevron" /></svg></button>
         <ul class="subnav" id="subnav-projects" aria-label="Filter projects by type"></ul>
+        <button class="nav__item" type="button" data-view="tasks"><svg aria-hidden="true"><use href="#i-task" /></svg><span class="nav__label">Tasks</span><span class="nav__badge" id="nav-tasks-count">0</span></button>
+        <button class="nav__item" type="button" data-view="timeline"><svg aria-hidden="true"><use href="#i-calendar" /></svg><span class="nav__label">Timeline</span></button>
+        <button class="nav__item" type="button" data-view="alerts"><svg aria-hidden="true"><use href="#i-bell" /></svg><span class="nav__label">Alerts</span><span class="nav__badge nav__badge--alert" id="nav-alerts-count" hidden>0</span></button>
         <button class="nav__item" type="button" data-view="analytics"><svg aria-hidden="true"><use href="#i-chart" /></svg><span class="nav__label">Analytics</span></button>
         <button class="nav__item" type="button" data-view="activity"><svg aria-hidden="true"><use href="#i-clock" /></svg><span class="nav__label">Activity</span></button>
       </nav>
 
       <p class="nav-label">Quick filters</p>
-      <div class="quick" id="quick-filters" role="group" aria-label="Filter by status">
-        <button class="quick__item" type="button" data-status="Live" aria-pressed="false"><span class="dot dot--live"></span><span class="quick__label">Live</span><span class="quick__n" data-count="Live">0</span></button>
-        <button class="quick__item" type="button" data-status="Completed" aria-pressed="false"><span class="dot dot--idle"></span><span class="quick__label">Completed</span><span class="quick__n" data-count="Completed">0</span></button>
+      <div class="quick" id="quick-filters" role="group" aria-label="Filter by status or health">
+        <button class="quick__item" type="button" data-status="Live" aria-pressed="false"><span class="dot dot--live"></span><span class="quick__label">Live deployed</span><span class="quick__n" data-count="Live">0</span></button>
         <button class="quick__item" type="button" data-status="In progress" aria-pressed="false"><span class="dot dot--wip"></span><span class="quick__label">In progress</span><span class="quick__n" data-count="In progress">0</span></button>
+        <button class="quick__item" type="button" data-status="Completed" aria-pressed="false"><span class="dot dot--idle"></span><span class="quick__label">Completed</span><span class="quick__n" data-count="Completed">0</span></button>
+        <button class="quick__item" type="button" data-health="At Risk" aria-pressed="false"><span class="dot dot--risk"></span><span class="quick__label">At Risk / Critical</span><span class="quick__n" id="quick-risk-count">0</span></button>
       </div>
 
       <div class="sidebar__foot">
-        <div class="source-card">
-          <span class="source-card__icon"><svg aria-hidden="true"><use href="#i-code" /></svg></span>
-          <span><strong>Data source</strong><code>projects.json</code></span>
-        </div>
-        <span class="sidebar__version">RithHub · static build</span>
+        <button class="source-card source-card--btn" id="open-data-modal" type="button" title="Storage, backup & demo data settings">
+          <span class="source-card__icon"><svg aria-hidden="true"><use href="#i-database" /></svg></span>
+          <span><strong>Data &amp; Backup</strong><code id="storage-badge">projects.json + local</code></span>
+        </button>
+        <span class="sidebar__version">RithHub · Monitor v2.0</span>
       </div>
     </aside>
 
     <div class="main" id="main" data-view="overview">
       <header class="topbar">
+        <button class="icon-btn mobile-menu-btn" id="mobile-menu-btn" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="sidebar">
+          <svg aria-hidden="true"><use href="#i-menu" /></svg>
+        </button>
         <div class="crumb"><span>RithHub</span><svg class="crumb__chev" aria-hidden="true"><use href="#i-chevron" /></svg><strong id="crumb-current">Overview</strong></div>
         <label class="search">
           <svg aria-hidden="true"><use href="#i-search" /></svg>
-          <input id="search" type="search" placeholder="Search projects, tech, status…" autocomplete="off" aria-label="Search projects" />
+          <input id="search" type="search" placeholder="Search projects, tasks, tech…" autocomplete="off" aria-label="Search projects and tasks" />
           <kbd aria-hidden="true">/</kbd>
         </label>
-        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch to navy mode" title="Switch light / navy">
-          <svg class="i-sun" aria-hidden="true"><use href="#i-sun" /></svg>
-          <svg class="i-moon" aria-hidden="true"><use href="#i-moon" /></svg>
-        </button>
+        <div class="topbar__actions">
+          <button class="btn btn--primary btn--sm" id="btn-new-project" type="button" title="Create a new project">
+            <svg aria-hidden="true"><use href="#i-plus" /></svg><span class="hide-xs">New project</span>
+          </button>
+          <button class="icon-btn" id="refresh" type="button" title="Refresh from projects.json and GitHub" aria-label="Refresh projects">
+            <svg aria-hidden="true"><use href="#i-refresh" /></svg>
+          </button>
+          <div class="alert-pop-wrap">
+            <button class="icon-btn" id="bell-toggle" type="button" aria-label="Open monitoring alerts" aria-expanded="false" title="Monitoring alerts">
+              <svg aria-hidden="true"><use href="#i-bell" /></svg>
+              <span class="bell-badge" id="bell-badge" hidden>0</span>
+            </button>
+            <div class="alert-popover" id="alert-popover" hidden role="dialog" aria-label="Recent monitoring alerts"></div>
+          </div>
+          <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch to navy mode" title="Switch light / navy">
+            <svg class="i-sun" aria-hidden="true"><use href="#i-sun" /></svg>
+            <svg class="i-moon" aria-hidden="true"><use href="#i-moon" /></svg>
+          </button>
+        </div>
       </header>
 
       <main class="content">
         <noscript><p class="error" role="alert">This dashboard needs JavaScript to load <code>projects.json</code>.</p></noscript>
+
+        <div class="demo-banner" id="demo-banner" hidden>
+          <div class="demo-banner__text">
+            <span class="badge-pill badge-pill--info">Local Storage + Demo Data</span>
+            <span>Changes save in this browser only (GitHub Pages is static). Sample tasks, milestones &amp; deadlines are marked <strong>Demo</strong>.</span>
+          </div>
+          <div class="demo-banner__actions">
+            <button class="btn btn--ghost btn--sm" id="banner-data-btn" type="button">Manage / Export</button>
+            <button class="btn btn--ghost btn--sm" id="banner-clear-demo" type="button">Clear demo data</button>
+          </div>
+        </div>
+
         <section class="hero">
           <div class="hero__copy">
-            <span class="eyebrow"><svg aria-hidden="true"><use href="#i-sparkle" /></svg> Project control center</span>
-            <h1>All my projects, <span class="accent">one place.</span></h1>
-            <p class="hero__sub" id="hero-sub">Live sites, GitHub repos and what's still cooking.</p>
+            <h1>RithHub</h1>
+            <p class="hero__sub" id="hero-sub">Loading project index…</p>
           </div>
           <div class="hero__meta">
-            <span class="sync-pill"><span class="dot dot--live"></span><span id="synced">Syncing…</span></span>
-            <button class="btn btn--glass" id="refresh" type="button" title="Reload projects.json (shows loading skeletons)"><svg aria-hidden="true"><use href="#i-refresh" /></svg><span>Refresh</span></button>
+            <span class="sync-pill" id="sync-pill"><span class="dot dot--live" id="sync-dot"></span><span id="synced">Syncing…</span></span>
+            <button class="btn btn--glass" id="hero-new-project" type="button"><svg aria-hidden="true"><use href="#i-plus" /></svg><span>New project</span></button>
             <a class="btn btn--glass" id="profile-link" href="https://github.com/RITH-1437" target="_blank" rel="noopener">
-              <svg aria-hidden="true"><use href="#i-github" /></svg><span>GitHub profile</span>
+              <svg aria-hidden="true"><use href="#i-github" /></svg><span>GitHub</span>
             </a>
           </div>
         </section>
 
-        <section class="kpis" id="kpis" aria-label="Project statistics"></section>
+        <!-- Centralized Monitoring KPIs (Overview & Analytics) -->
+        <section class="kpis kpis--monitoring" id="kpis" aria-label="Monitoring statistics"></section>
 
+        <!-- Visual Charts & Pipeline (Overview & Analytics) -->
         <section class="analytics" aria-label="Analytics">
           <div class="panel panel--donut">
-            <div class="panel__head"><h2>Status breakdown</h2><span class="panel__tag">share</span></div>
+            <div class="panel__head"><h2>Project status</h2><span class="panel__meta" id="donut-meta">monitoring</span></div>
             <div class="donut" id="donut" role="img" aria-label="Project status breakdown">
               <svg class="donut__svg" viewBox="0 0 100 100" aria-hidden="true">
                 <circle class="donut__track" cx="50" cy="50" r="38" />
                 <circle class="donut__seg seg--live" cx="50" cy="50" r="38" />
                 <circle class="donut__seg seg--wip" cx="50" cy="50" r="38" />
+                <circle class="donut__seg seg--risk" cx="50" cy="50" r="38" />
                 <circle class="donut__seg seg--idle" cx="50" cy="50" r="38" />
               </svg>
               <div class="donut__hole"><strong id="donut-total">0</strong><span>projects</span></div>
@@ -124,66 +177,146 @@
             <ul class="legend" id="legend"></ul>
           </div>
 
+          <div class="panel panel--health">
+            <div class="panel__head"><h2>Project health</h2><button class="link-btn" id="btn-view-rules" type="button">Risk rules</button></div>
+            <div id="health-chart"></div>
+            <div class="panel__subhead"><h3>Task completion</h3></div>
+            <div id="task-completion-chart"></div>
+          </div>
+
+          <div class="panel panel--progress">
+            <div class="panel__head"><h2>Project progress</h2><span class="panel__meta">active &amp; tracked</span></div>
+            <ul class="bars" id="progress-bars"></ul>
+          </div>
+
           <div class="panel panel--tech">
-            <div class="panel__head"><h2>Top technologies</h2><span class="panel__tag">by projects</span></div>
+            <div class="panel__head"><h2>Top technologies</h2><span class="panel__meta">top 7</span></div>
             <ul class="bars" id="bars"></ul>
           </div>
 
           <div class="panel panel--activity">
-            <div class="panel__head"><h2>Recent activity</h2><span class="panel__tag">latest updates</span></div>
+            <div class="panel__head">
+              <h2>Recent activity</h2>
+              <div class="panel__head-right">
+                <select class="select-sm" id="activity-type-filter" aria-label="Filter activity by type">
+                  <option value="All">All events</option>
+                  <option value="project_created">Project created</option>
+                  <option value="project_updated">Project updated</option>
+                  <option value="task_created">Task created</option>
+                  <option value="task_completed">Task completed</option>
+                  <option value="milestone_completed">Milestone completed</option>
+                  <option value="status_changed">Status changed</option>
+                  <option value="deadline_changed">Deadline changed</option>
+                </select>
+              </div>
+            </div>
             <ol class="timeline" id="timeline"></ol>
           </div>
 
+          <div class="panel panel--timeline-mini">
+            <div class="panel__head">
+              <h2>Timeline overview</h2>
+              <button class="link-btn" id="open-full-timeline" type="button">Full timeline →</button>
+            </div>
+            <div id="timeline-overview"></div>
+          </div>
+
           <div class="panel panel--flow">
-            <div class="panel__head"><h2>Project flow</h2><span class="panel__tag">click a stage to filter</span></div>
+            <div class="panel__head"><h2>Deployment pipeline</h2><span class="panel__meta">click a stage to filter</span></div>
+            <div class="flow-bar" id="flow-bar" aria-hidden="true">
+              <span class="flow-bar__seg flow-bar__seg--live" data-seg="Live"></span>
+              <span class="flow-bar__seg flow-bar__seg--idle" data-seg="Completed"></span>
+              <span class="flow-bar__seg flow-bar__seg--wip" data-seg="In progress"></span>
+            </div>
             <div class="flow" id="flow">
               <button class="flow-node flow-node--all" type="button" data-status="All" aria-pressed="false">
-                <span class="flow-node__icon"><svg aria-hidden="true"><use href="#i-layer" /></svg></span>
-                <strong class="flow-node__n" data-count="All">0</strong>
-                <span class="flow-node__label">All projects</span>
+                <span class="flow-node__main">
+                  <span class="flow-node__icon"><svg aria-hidden="true"><use href="#i-layer" /></svg></span>
+                  <span class="flow-node__copy"><span class="flow-node__label">All projects</span><small>workspace</small></span>
+                </span>
+                <span class="flow-node__stat"><strong class="flow-node__n" data-count="All">0</strong><span class="flow-node__pct" data-pct="All">100%</span></span>
               </button>
-              <span class="flow-wire" aria-hidden="true"><svg viewBox="0 0 120 20" preserveAspectRatio="none"><path class="wire-base" d="M0 10H120" /><path class="wire-dash" d="M0 10H120" /></svg></span>
+              <span class="flow-link" aria-hidden="true"><svg viewBox="0 0 36 20"><path d="M0 10H33M28 5l5 5-5 5" /></svg></span>
               <button class="flow-node flow-node--wip" type="button" data-status="In progress" aria-pressed="false">
-                <span class="flow-node__icon"><svg aria-hidden="true"><use href="#i-code" /></svg></span>
-                <strong class="flow-node__n" data-count="In progress">0</strong>
-                <span class="flow-node__label">In progress</span>
+                <span class="flow-node__main">
+                  <span class="flow-node__icon"><span class="dot dot--wip"></span></span>
+                  <span class="flow-node__copy"><span class="flow-node__label">In progress</span><small>building</small></span>
+                </span>
+                <span class="flow-node__stat"><strong class="flow-node__n" data-count="In progress">0</strong><span class="flow-node__pct" data-pct="In progress">0%</span></span>
               </button>
-              <span class="flow-wire" aria-hidden="true"><svg viewBox="0 0 120 20" preserveAspectRatio="none"><path class="wire-base" d="M0 10H120" /><path class="wire-dash" d="M0 10H120" /></svg></span>
-              <button class="flow-node flow-node--live" type="button" data-status="Live" aria-pressed="false">
-                <span class="flow-node__icon"><svg aria-hidden="true"><use href="#i-globe" /></svg></span>
-                <strong class="flow-node__n" data-count="Live">0</strong>
-                <span class="flow-node__label">Live</span>
-              </button>
-              <div class="flow__branch">
-                <span class="flow-wire flow-wire--down" aria-hidden="true"><svg viewBox="0 0 20 64" preserveAspectRatio="none"><path class="wire-base" d="M10 0V64" /><path class="wire-dash" d="M10 0V64" /></svg></span>
-                <button class="flow-node flow-node--idle flow-node--sm" type="button" data-status="Completed" aria-pressed="false">
-                  <span class="flow-node__icon"><svg aria-hidden="true"><use href="#i-box" /></svg></span>
-                  <strong class="flow-node__n" data-count="Completed">0</strong>
-                  <span class="flow-node__label">Completed</span>
+              <span class="flow-link flow-link--fork" aria-hidden="true"><svg viewBox="0 0 36 104" preserveAspectRatio="none"><path d="M0 52H15M15 24V80M15 24H33M15 80H33M28 19l5 5-5 5M28 75l5 5-5 5" /></svg></span>
+              <div class="flow__outcomes">
+                <button class="flow-node flow-node--live" type="button" data-status="Live" aria-pressed="false">
+                  <span class="flow-node__main">
+                    <span class="flow-node__icon"><span class="dot dot--live"></span></span>
+                    <span class="flow-node__copy"><span class="flow-node__label">Live</span><small>deployed</small></span>
+                  </span>
+                  <span class="flow-node__stat"><strong class="flow-node__n" data-count="Live">0</strong><span class="flow-node__pct" data-pct="Live">0%</span></span>
+                </button>
+                <button class="flow-node flow-node--idle" type="button" data-status="Completed" aria-pressed="false">
+                  <span class="flow-node__main">
+                    <span class="flow-node__icon"><span class="dot dot--idle"></span></span>
+                    <span class="flow-node__copy"><span class="flow-node__label">Completed</span><small>code ready</small></span>
+                  </span>
+                  <span class="flow-node__stat"><strong class="flow-node__n" data-count="Completed">0</strong><span class="flow-node__pct" data-pct="Completed">0%</span></span>
                 </button>
               </div>
             </div>
           </div>
         </section>
 
+        <!-- Analytics Empty State (shown when search filters out all items in Analytics) -->
+        <div class="empty" id="analytics-empty" hidden>
+          <span class="empty__icon"><svg aria-hidden="true"><use href="#i-search" /></svg></span>
+          <p>No projects match your current search or filters.</p>
+          <button class="btn btn--primary js-reset-all" type="button">Clear filters</button>
+        </div>
+
+        <!-- Projects Grid Section (Overview & Projects views) -->
         <section class="projects-section" id="projects" aria-label="Projects">
           <div class="section-head">
             <div><h2>Projects</h2><p class="section-sub" id="result-count" aria-live="polite"></p></div>
-            <label class="sort"><span>Sort</span>
-              <select id="sort" aria-label="Sort projects">
-                <option value="updated">Recently updated</option>
-                <option value="name">Name A–Z</option>
-                <option value="status">Status</option>
-              </select>
-            </label>
+            <div class="section-controls">
+              <label class="sort"><span>Scope</span>
+                <select id="archive-filter" aria-label="Archive scope">
+                  <option value="active">Active projects</option>
+                  <option value="archived">Archived only</option>
+                  <option value="all">Include archived</option>
+                </select>
+              </label>
+              <label class="sort"><span>Health</span>
+                <select id="health-filter" aria-label="Filter by project health">
+                  <option value="All">All health</option>
+                  <option value="Healthy">Healthy</option>
+                  <option value="At Risk">At Risk</option>
+                  <option value="Critical">Critical</option>
+                  <option value="Completed">Completed</option>
+                </select>
+              </label>
+              <label class="sort"><span>Monitor Status</span>
+                <select id="monitor-status-filter" aria-label="Filter by monitoring status">
+                  <option value="All">All statuses</option>
+                </select>
+              </label>
+              <label class="sort"><span>Sort</span>
+                <select id="sort" aria-label="Sort projects">
+                  <option value="updated">Recently updated</option>
+                  <option value="deadline">Deadline (soonest)</option>
+                  <option value="progress">Progress (high–low)</option>
+                  <option value="priority">Priority</option>
+                  <option value="name">Name A–Z</option>
+                  <option value="status">Status</option>
+                </select>
+              </label>
+            </div>
           </div>
-          <div class="chips chips--status" id="status-filters" role="group" aria-label="Filter by status">
+          <div class="chips chips--status" id="status-filters" role="group" aria-label="Filter by deployment status">
             <button class="chip" type="button" data-status="All" aria-pressed="true">All <span class="chip__n" data-count="All">0</span></button>
             <button class="chip" type="button" data-status="Live" aria-pressed="false"><span class="dot dot--live" aria-hidden="true"></span>Live <span class="chip__n" data-count="Live">0</span></button>
             <button class="chip" type="button" data-status="Completed" aria-pressed="false"><span class="dot dot--idle" aria-hidden="true"></span>Completed <span class="chip__n" data-count="Completed">0</span></button>
             <button class="chip" type="button" data-status="In progress" aria-pressed="false"><span class="dot dot--wip" aria-hidden="true"></span>In progress <span class="chip__n" data-count="In progress">0</span></button>
           </div>
-          <div class="chips" id="type-filters" role="group" aria-label="Filter by type"></div>
+          <div class="chips" id="type-filters" role="group" aria-label="Filter by category or type"></div>
           <div class="grid" id="grid" aria-label="Project cards">
             <div class="card card--skeleton"></div><div class="card card--skeleton"></div><div class="card card--skeleton"></div>
           </div>
@@ -194,32 +327,71 @@
           </div>
           <nav class="pagination" id="pagination" aria-label="Projects pagination" hidden></nav>
         </section>
+
+        <!-- Dedicated Tasks View -->
+        <section class="view-section" id="view-tasks" aria-label="Task management"></section>
+
+        <!-- Dedicated Timeline / Gantt View -->
+        <section class="view-section" id="view-timeline" aria-label="Project timeline"></section>
+
+        <!-- Dedicated Monitoring Alerts View -->
+        <section class="view-section" id="view-alerts" aria-label="Monitoring alerts"></section>
+
+        <!-- Dedicated Project Detail Page -->
+        <section class="view-section" id="view-project" aria-label="Project details"></section>
       </main>
     </div>
   </div>
 
+  <!-- Reusable Project Card Template -->
   <template id="card-tpl">
     <article class="card">
       <div class="card__media">
         <img alt="" loading="lazy" decoding="async" />
         <div class="card__art" aria-hidden="true"><span></span></div>
         <span class="status"></span>
+        <span class="health-badge"></span>
         <span class="card__shine" aria-hidden="true"></span>
       </div>
       <div class="card__body">
-        <div class="card__head"><h3 class="card__title"></h3><span class="card__type"></span></div>
+        <div class="card__head">
+          <button class="card__title-btn js-open-detail" type="button"><h3 class="card__title"></h3></button>
+          <span class="card__type"></span>
+        </div>
         <p class="card__desc"></p>
-        <ul class="badges" aria-label="Tech stack"></ul>
+        <div class="card__monitor">
+          <div class="card__progress-row">
+            <span class="card__mon-status"></span>
+            <strong class="card__pct">0%</strong>
+          </div>
+          <div class="card__progress-track"><span class="card__progress-fill"></span></div>
+          <div class="card__meta-row">
+            <span class="js-card-tasks">0 tasks</span>
+            <span class="js-card-deadline">No deadline</span>
+          </div>
+        </div>
+        <ul class="badges" aria-label="Tech and tags"></ul>
       </div>
       <div class="card__foot">
         <span class="card__updated"></span>
         <div class="card__actions">
+          <button class="btn btn--ghost btn--sm js-detail-btn" type="button">Details</button>
           <a class="btn btn--ghost btn--sm js-github" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-github" /></svg><span>GitHub</span></a>
-          <a class="btn btn--primary btn--sm js-visit" target="_blank" rel="noopener"><span>Visit site</span><svg aria-hidden="true"><use href="#i-arrow" /></svg></a>
+          <a class="btn btn--primary btn--sm js-visit" target="_blank" rel="noopener"><span>Visit</span><svg aria-hidden="true"><use href="#i-arrow" /></svg></a>
         </div>
       </div>
     </article>
   </template>
 
+  <!-- Accessible Modal Shell -->
+  <div class="modal-backdrop" id="modal-backdrop" hidden>
+    <div class="modal" id="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal__head">
+        <h2 id="modal-title">Dialog</h2>
+        <button class="icon-btn" id="modal-close" type="button" aria-label="Close dialog"><svg aria-hidden="true"><use href="#i-close" /></svg></button>
+      </div>
+      <div class="modal__body" id="modal-body"></div>
+    </div>
+  </div>
 </body>
 </html>

@@ -102,10 +102,14 @@ function minifyJS(src) {
   return out;
 }
 
-const css = read('assets/styles.css'), js = read('assets/app.js');
+const CSS_FILES = ['assets/styles.css'];
+const JS_FILES = ['assets/store.js', 'assets/monitoring.js', 'assets/charts.js', 'assets/app.js'];
+
+const css = CSS_FILES.map(read).join('\n');
+const js = JS_FILES.map(read).join('\n');
 const minCss = minifyCSS(css), minJs = minifyJS(js);
 write('assets/styles.min.css', banner + minCss + '\n');
 write('assets/app.min.js', banner + minJs + '\n');
 const pct = (a, b) => `${Math.max(0, 100 - Math.round((b / a) * 100))}% smaller`;
 console.log(`styles.css  ${(css.length / 1024).toFixed(1)} KB → ${(minCss.length / 1024).toFixed(1)} KB  (${pct(css.length, minCss.length)})`);
-console.log(`app.js      ${(js.length / 1024).toFixed(1)} KB → ${(minJs.length / 1024).toFixed(1)} KB  (${pct(js.length, minJs.length)})`);
+console.log(`app bundle  ${(js.length / 1024).toFixed(1)} KB → ${(minJs.length / 1024).toFixed(1)} KB  (${pct(js.length, minJs.length)})`);
