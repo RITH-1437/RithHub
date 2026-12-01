@@ -1,7 +1,25 @@
 {
-  "generated": "2026-11-30T16:59:45.263Z",
+  "generated": "2026-12-01T07:49:34.899Z",
   "githubUser": "RITH-1437",
   "projects": [
+    {
+      "id": "rithhub-dashboard",
+      "folder": "rithhub-dashboard",
+      "name": "RithHub Dashboard",
+      "description": "This site: a control center for all my projects, generated from my local RithHub folder with npm run sync.",
+      "type": "Static",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript"
+      ],
+      "github": "https://github.com/RITH-1437/RithHub",
+      "live": "https://rith-1437.github.io/RithHub/",
+      "status": "Live",
+      "thumbnail": "thumbnails/rithhub-dashboard.png",
+      "updated": "2026-12-01T00:16:05+07:00",
+      "private": false
+    },
     {
       "id": "future-home",
       "folder": "Future Home",
@@ -39,12 +57,12 @@
         "TypeScript",
         "Tailwind"
       ],
-      "github": "https://github.com/RITH-1437/our-little-universe",
+      "github": "",
       "live": "",
       "status": "In progress",
       "thumbnail": "",
       "updated": "2026-11-30T23:56:31+07:00",
-      "private": false,
+      "private": true,
       "hidden": true
     },
     {
@@ -78,12 +96,12 @@
         "Tailwind",
         "Vite"
       ],
-      "github": "https://github.com/RITH-1437/trip-planner-pro",
+      "github": "",
       "live": "",
       "status": "In progress",
       "thumbnail": "",
       "updated": "2026-11-30T23:56:23+07:00",
-      "private": false,
+      "private": true,
       "hidden": true
     },
     {
@@ -421,24 +439,6 @@
       "private": false
     },
     {
-      "id": "rithhub-dashboard",
-      "folder": "rithhub-dashboard",
-      "name": "RithHub Dashboard",
-      "description": "This site: a control center for all my projects, generated from my local RithHub folder with npm run sync.",
-      "type": "Static",
-      "tech": [
-        "HTML",
-        "CSS",
-        "JavaScript"
-      ],
-      "github": "https://github.com/RITH-1437/RithHub",
-      "live": "https://rith-1437.github.io/RithHub/",
-      "status": "Live",
-      "thumbnail": "thumbnails/rithhub-dashboard.png",
-      "updated": "2026-11-30T23:33:56+07:00",
-      "private": false
-    },
-    {
       "id": "games",
       "folder": "games",
       "name": "Python Game",
@@ -453,9 +453,9 @@
         "JavaScript"
       ],
       "github": "https://github.com/RITH-1437/python-game",
-      "live": "",
-      "status": "In progress",
-      "thumbnail": "",
+      "live": "https://rith-1437.github.io/python-game/",
+      "status": "Live",
+      "thumbnail": "thumbnails/games.png",
       "updated": "2026-11-30T23:31:20+07:00",
       "private": false
     },
