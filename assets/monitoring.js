@@ -28,6 +28,12 @@
       description: 'Elapsed schedule is >= 50% and completion lags by >= 25 points, or deadline is <= 7 days away with < 75% progress.',
     },
     {
+      code: 'progress_band',
+      title: 'Progress Health Bands',
+      severity: 'warning',
+      description: 'Completion 80–100% is Healthy, 50–79% is At Risk (warning), and below 50% is Critical (unhealthy). Other risks can still lower the result.',
+    },
+    {
       code: 'blocked_tasks',
       title: 'Blocked Tasks',
       severity: 'warning',
@@ -62,6 +68,7 @@
     const status = project.status || 'In Progress';
     const tasks = Array.isArray(project.tasks) ? project.tasks : [];
     const milestones = Array.isArray(project.milestones) ? project.milestones : [];
+    const progress = Math.max(0, Math.min(100, Number(project.progress) || 0));
 
     if (status === 'Completed') {
       return { health: 'Completed', cls: 'healthy', score: 100, isOverdue: false, isAtRisk: false, reasons: [] };
@@ -138,20 +145,19 @@
       const remaining = daysBetween(today, project.deadline);
       if (totalSpan > 0 && elapsed !== null && elapsed > 0) {
         const elapsedPct = Math.min(100, Math.round((elapsed / totalSpan) * 100));
-        const prog = Number(project.progress) || 0;
-        if (remaining !== null && remaining >= 0 && remaining <= 7 && prog < 75) {
+        if (remaining !== null && remaining >= 0 && remaining <= 7 && progress < 75) {
           score -= 20;
           reasons.push({
             code: 'low_progress',
             severity: 'warning',
-            message: `Deadline in ${remaining}d with ${prog}% progress (< 75% target).`,
+            message: `Deadline in ${remaining}d with ${progress}% progress (< 75% target).`,
           });
-        } else if (elapsedPct >= 50 && prog < elapsedPct - 25) {
+        } else if (elapsedPct >= 50 && progress < elapsedPct - 25) {
           score -= 18;
           reasons.push({
             code: 'low_progress',
             severity: 'warning',
-            message: `Progress (${prog}%) lags elapsed schedule (${elapsedPct}%).`,
+            message: `Progress (${progress}%) lags elapsed schedule (${elapsedPct}%).`,
           });
         }
       }
@@ -172,6 +178,25 @@
           });
         }
       }
+    }
+
+    // Rule 7: Progress health bands
+    // 80–100% = Healthy, 50–79% = At Risk (warning), below 50% = Critical (unhealthy).
+    // These bands set the minimum severity; other risks can still make the project worse.
+    if (progress < 50) {
+      score -= 40;
+      reasons.push({
+        code: 'progress_band',
+        severity: 'critical',
+        message: `Progress is ${progress}% — below 50% is unhealthy.`,
+      });
+    } else if (progress < 80) {
+      score -= 15;
+      reasons.push({
+        code: 'progress_band',
+        severity: 'warning',
+        message: `Progress is ${progress}% — 50–79% needs attention.`,
+      });
     }
 
     score = Math.max(0, Math.min(100, score));
