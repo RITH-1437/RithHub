@@ -112,6 +112,19 @@
           <button class="btn btn--primary btn--sm" id="btn-new-project" type="button" title="Create a new project">
             <svg aria-hidden="true"><use href="#i-plus" /></svg><span class="hide-xs">New project</span>
           </button>
+          <div class="sync-wrap">
+            <button class="sync-pill" id="sync-pill" type="button" data-state="offline" aria-haspopup="dialog" aria-expanded="false" aria-controls="sync-popover" title="Live sync offline">
+              <span class="sync-pill__dot" aria-hidden="true"></span><span class="sync-pill__label">Offline</span><span class="sync-pill__count" id="sync-count" hidden>0</span>
+            </button>
+            <div class="sync-popover" id="sync-popover" hidden role="dialog" aria-label="Connected devices">
+              <div class="sync-popover__head">
+                <strong>Connected devices</strong>
+                <span class="sync-popover__status" id="sync-popover-status">Offline</span>
+              </div>
+              <ul class="sync-popover__list" id="sync-devices"></ul>
+              <p class="sync-popover__hint">Open this dashboard in another tab or browser on this computer to see it here.</p>
+            </div>
+          </div>
           <button class="icon-btn" id="refresh" type="button" title="Refresh from projects.json and GitHub" aria-label="Refresh projects">
             <svg aria-hidden="true"><use href="#i-refresh" /></svg>
           </button>

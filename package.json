@@ -9,8 +9,12 @@
     "sync": "node scripts/sync.mjs",
     "sync:offline": "node scripts/sync.mjs --offline",
     "shots": "node scripts/screenshots.mjs",
-    "dev": "npm run build && node scripts/serve.mjs",
-    "start": "node scripts/serve.mjs"
+    "dev": "npm run build && node scripts/ws-server.mjs",
+    "start": "node scripts/ws-server.mjs",
+    "serve": "node scripts/serve.mjs"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
   },
   "engines": {
     "node": ">=18"

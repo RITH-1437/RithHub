@@ -4,6 +4,10 @@ node_modules/
 Thumbs.db
 *.log
 
+# Local real-time sync state (per-machine)
+data/monitoring-state.json
+data/monitoring-state.json.tmp
+
 # Secrets: never commit
 .env
 .env.*

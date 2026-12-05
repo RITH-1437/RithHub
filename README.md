@@ -22,15 +22,23 @@ A centralized, zero-dependency static project monitoring dashboard for software,
   - `assets/store.js` — `LocalStorageAdapter` + `ProjectRepository` (`rithhub-monitoring-v1`) merging read-only `projects.json` baseline with device-local monitoring data (swappable with a backend API adapter).
   - `assets/monitoring.js` — Deterministic 6-rule health/risk engine, overview KPI metrics, alerts generator, and Markdown/CSV exporters.
   - `assets/charts.js` — Pure SVG/CSS charts and Gantt timeline renderer.
+  - `assets/sync.js` — WebSocket client that applies remote state and broadcasts local changes.
   - `assets/app.js` — Views, URL state, modals, theme, and GitHub live enrichment.
+- **Local live sync** - `scripts/ws-server.mjs` serves the dashboard and persists shared state to `data/monitoring-state.json`, so every tab/window stays in sync. It also watches `projects.json` and refreshes connected dashboards after `npm run sync`. The topbar **Live** pill shows a device count; click it to see which browsers/tabs are connected.
 
 ## Run locally
 
 ```bash
-npm run dev        # builds minified assets, then serves http://127.0.0.1:5173
+npm install        # once (installs the ws WebSocket server dependency)
+npm run dev        # builds minified assets, then serves http://127.0.0.1:5173 with live sync
 npm start          # serve without rebuilding
 npm run build      # regenerate assets/styles.min.css + assets/app.min.js
+npm run serve      # plain static server (no WebSocket sync)
 ```
+
+Opening the workspace in VS Code starts the sync server automatically through `.vscode/tasks.json` (enable **Task: Allow Automatic Tasks** if prompted). Open <http://127.0.0.1:5173> in as many tabs or browsers as you like — project/task edits sync instantly, and `projects.json` changes are picked up automatically.
+
+State is stored locally in `data/monitoring-state.json` (git-ignored). Static GitHub Pages hosting keeps working from localStorage; live sync is only active when the local server is running.
 
 ## Sync & Thumbnails
 

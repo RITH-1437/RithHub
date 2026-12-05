@@ -104,7 +104,7 @@ function minifyJS(src) {
 }
 
 const CSS_FILES = ['assets/styles.css'];
-const JS_FILES = ['assets/store.js', 'assets/monitoring.js', 'assets/charts.js', 'assets/app.js'];
+const JS_FILES = ['assets/store.js', 'assets/monitoring.js', 'assets/charts.js', 'assets/sync.js', 'assets/app.js'];
 
 const css = CSS_FILES.map(read).join('\n');
 const js = JS_FILES.map(read).join('\n');

@@ -246,6 +246,51 @@ code, kbd { font: .85em var(--mono); }
 @media (hover: none) { .search kbd { display: none; } }
 
 .topbar__actions { display: flex; align-items: center; gap: 8px; flex: none; }
+.sync-wrap { position: relative; }
+.sync-pill {
+  display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 10px;
+  border: 1px solid var(--stroke); border-radius: 99px; background: var(--surface);
+  color: var(--ink-3); font: inherit; font-size: 11.5px; font-weight: 600; white-space: nowrap;
+  cursor: pointer; transition: color .18s, border-color .18s, background .18s;
+}
+.sync-pill__dot { width: 7px; height: 7px; border-radius: 99px; background: currentColor; flex: none; }
+.sync-pill__count {
+  display: inline-grid; place-items: center; min-width: 16px; height: 16px; padding: 0 4px;
+  border-radius: 99px; background: color-mix(in srgb, var(--live) 20%, transparent);
+  color: var(--live); font-size: 10px; font-weight: 700;
+}
+.sync-pill[data-state="connecting"] { color: var(--wip); }
+.sync-pill[data-state="connecting"] .sync-pill__dot { animation: sync-pulse 1s ease-in-out infinite; }
+.sync-pill[data-state="online"] {
+  color: var(--live); border-color: color-mix(in srgb, var(--live) 35%, var(--stroke));
+  background: color-mix(in srgb, var(--live) 8%, var(--surface));
+}
+.sync-pill[data-state="online"] .sync-pill__dot { box-shadow: 0 0 0 3px color-mix(in srgb, var(--live) 18%, transparent); }
+.sync-popover {
+  position: absolute; top: calc(100% + 8px); right: 0; width: min(290px, calc(100vw - 24px));
+  z-index: 60; padding: 14px; border-radius: var(--radius); background: var(--surface);
+  border: 1px solid var(--stroke); box-shadow: var(--shadow-hover);
+}
+.sync-popover__head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+.sync-popover__head strong { font-size: 13px; color: var(--ink); }
+.sync-popover__status { font-size: 11px; font-weight: 650; color: var(--ink-3); }
+.sync-popover[data-state="online"] .sync-popover__status { color: var(--live); }
+.sync-popover[data-state="connecting"] .sync-popover__status { color: var(--wip); }
+.sync-popover__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; max-height: 220px; overflow-y: auto; }
+.sync-device {
+  display: flex; align-items: center; gap: 8px; padding: 7px 8px; border-radius: var(--radius-xs);
+  background: var(--bg-deep); font-size: 12px; color: var(--ink-2);
+}
+.sync-device__dot { width: 7px; height: 7px; border-radius: 99px; background: var(--live); flex: none; }
+.sync-device__name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--ink); font-weight: 600; }
+.sync-device__you { flex: none; font-size: 9.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--live); }
+.sync-device__time { flex: none; font-size: 10.5px; color: var(--ink-3); }
+.sync-popover__hint { margin: 10px 0 0; font-size: 11px; line-height: 1.45; color: var(--ink-3); }
+@keyframes sync-pulse { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+@media (max-width: 640px) {
+  .sync-pill { padding: 0 9px; }
+  .sync-pill .sync-pill__label { display: none; }
+}
 .alert-pop-wrap { position: relative; }
 .bell-badge {
   position: absolute; top: -4px; right: -4px; min-width: 17px; height: 17px; padding: 0 4px;
@@ -416,6 +461,9 @@ code, kbd { font: .85em var(--mono); }
 .bars li { min-width: 0; }
 .bar__top { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 6px; font-size: 12.5px; min-width: 0; }
 .bar__name { font-weight: 600; color: var(--ink-2); }
+.bar__tech { display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; flex: none; color: var(--tech-color, var(--ink-2)); }
+.bar__tech svg { display: block; width: 100%; height: 100%; fill: currentColor; }
+.bar__tech--mono { color: var(--ink); }
 .bar__link { border: 0; background: none; padding: 0; font-weight: 600; color: var(--ink); text-align: left; cursor: pointer; min-width: 0; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .bar__link:hover { text-decoration: underline; }
 .bar__meta { display: inline-flex; align-items: center; gap: 7px; flex: none; font-variant-numeric: tabular-nums; }

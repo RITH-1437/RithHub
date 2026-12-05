@@ -268,6 +268,7 @@
       this.baseline = [];
       this.githubUser = 'RITH-1437';
       this.listeners = new Set();
+      this.onPersist = null;
     }
 
     subscribe(fn) {
@@ -283,8 +284,28 @@
 
     #persist() {
       const res = this.adapter.save(this.state);
+      if (res?.ok !== false && typeof this.onPersist === 'function') {
+        try { this.onPersist(this.state); } catch { /* sync errors never block local saves */ }
+      }
       this.#notify();
       return res;
+    }
+
+    /** Replace local state with an authoritative state received over WebSocket. */
+    applyRemoteState(next) {
+      if (!next || typeof next !== 'object') return false;
+      this.state = {
+        version: 1,
+        customProjects: Array.isArray(next.customProjects) ? next.customProjects : [],
+        overrides: next.overrides && typeof next.overrides === 'object' ? next.overrides : {},
+        activities: Array.isArray(next.activities) ? next.activities : [],
+        acknowledgedAlerts: Array.isArray(next.acknowledgedAlerts) ? next.acknowledgedAlerts : [],
+        demoSeeded: Boolean(next.demoSeeded),
+        demoCleared: Boolean(next.demoCleared),
+      };
+      this.adapter.save(this.state);
+      this.#notify();
+      return true;
     }
 
     init(baselineProjects = [], githubUser = 'RITH-1437') {
