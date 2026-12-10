@@ -37,6 +37,11 @@
       "github": "https://github.com/RITH-1437/CCOP",
       "live": "",
       "status": "In progress",
+      "progress": 62,
+      "pinned": [
+        "progress",
+        "status"
+      ],
       "thumbnail": "",
       "updated": "2026-12-01T15:24:21+07:00",
       "private": false
@@ -98,6 +103,11 @@
       "github": "https://github.com/RITH-1437/future-home",
       "live": "",
       "status": "In progress",
+      "progress": 58,
+      "pinned": [
+        "progress",
+        "status"
+      ],
       "thumbnail": "",
       "updated": "2026-11-30T23:57:37+07:00",
       "private": false
@@ -138,6 +148,11 @@
       "github": "https://github.com/RITH-1437/BotInfo",
       "live": "",
       "status": "In progress",
+      "progress": 70,
+      "pinned": [
+        "progress",
+        "status"
+      ],
       "thumbnail": "",
       "updated": "2026-11-30T23:56:26+07:00",
       "private": false
@@ -312,6 +327,11 @@
       "github": "https://github.com/RITH-1437/valor",
       "live": "",
       "status": "In progress",
+      "progress": 58,
+      "pinned": [
+        "progress",
+        "status"
+      ],
       "thumbnail": "",
       "updated": "2026-11-30T23:53:58+07:00",
       "private": false
@@ -577,6 +597,11 @@
       "github": "https://github.com/RITH-1437/twintech",
       "live": "",
       "status": "In progress",
+      "progress": 50,
+      "pinned": [
+        "progress",
+        "status"
+      ],
       "thumbnail": "",
       "updated": "2026-11-28T23:50:09+07:00",
       "private": false
