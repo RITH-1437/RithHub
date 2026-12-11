@@ -11,8 +11,9 @@
  * - Keeps your hand edits: name, description and thumbnail are only filled when empty,
  *   and any field listed in a project's "pinned" array is never touched. "hidden" and "order" are always kept.
  *
- * Flags:  --offline  skip all network calls (GitHub API + live checks)
- *         --dry      print the result, don't write projects.json
+ * Flags:  --offline      skip all network calls (GitHub API + live checks)
+ *         --dry          print the result, don't write projects.json
+ *         --max-seconds  overall network deadline (default 240; also SYNC_MAX_SECONDS)
  * Env:    GITHUB_TOKEN (optional) raises the GitHub API rate limit; falls back to `gh auth token` if gh is installed.
  */
 import fs from 'node:fs';
@@ -28,6 +29,11 @@ const IGNORE = new Set(CONFIG.ignore ?? []);
 const OUT = path.join(DASH, 'projects.json');
 const OFFLINE = process.argv.includes('--offline');
 const DRY = process.argv.includes('--dry');
+const MAX_SECONDS = (() => {
+  const arg = process.argv.find((a) => a.startsWith('--max-seconds='));
+  const value = Number(arg?.split('=')[1] ?? process.env.SYNC_MAX_SECONDS ?? 240);
+  return Number.isFinite(value) && value > 0 ? value : 240;
+})();
 const SKIP_DIRS = new Set(['node_modules', 'vendor', '.git', 'dist', 'build', '.next', 'target', 'out', '.venv', 'venv', '__pycache__', '.dart_tool']);
 const ACRONYMS = { ai: 'AI', api: 'API', ui: 'UI', ux: 'UX', kh: 'KH', js: 'JS', css: 'CSS', html: 'HTML', ci: 'CI', cd: 'CD', cc: 'CC', gic: 'GIC' };
 const TECH_ORDER = ['Next.js', 'React', 'Vue', 'Svelte', 'Flutter', 'Laravel', 'Spring Boot', '.NET', 'Three.js', 'GSAP', 'Framer Motion', 'TypeScript', 'Tailwind', 'Vite', 'PHP', 'Java', 'C#', 'Dart', 'Python', 'chess.js', 'HTML', 'CSS', 'JavaScript', 'Docker'];
@@ -677,9 +683,27 @@ async function main() {
 
   const projects = [];
   const queue = [...dirs];
+  const deadline = Date.now() + MAX_SECONDS * 1000;
+  const timeLeft = () => Math.max(0, deadline - Date.now());
+  const keepPrevious = (prev) => {
+    if (!prev) return;
+    const repoKey = repoKeyOf(prev.github) || `folder:${prev.id}`;
+    projects.push({ ...prev, repoKey });
+  };
+  const keepRemaining = () => {
+    let kept = 0;
+    while (queue.length) {
+      const dir = queue.shift();
+      const rel = path.relative(ROOT, dir).split(path.sep).join('/');
+      const prev = prevById.get(slug(rel));
+      if (prev) { keepPrevious(prev); kept++; }
+    }
+    if (kept) console.warn(`  ! Global sync deadline (${MAX_SECONDS}s) reached; kept previous data for ${kept} project(s)`);
+  };
   const keepAlive = setInterval(() => {}, 1000); // keep Node alive while network calls are pending
   await Promise.all(Array.from({ length: 3 }, async () => {
     while (queue.length) {
+      if (timeLeft() <= 0) { keepRemaining(); break; }
       const dir = queue.shift();
       const rel = path.relative(ROOT, dir).split(path.sep).join('/');
       const prev = prevById.get(slug(rel));
@@ -689,17 +713,15 @@ async function main() {
       try {
         p = await Promise.race([
           build(dir, prev),
-          new Promise((r) => { timer = setTimeout(() => r(null), 90000); }),
+          new Promise((r) => { timer = setTimeout(() => r(null), Math.min(60000, timeLeft())); }),
         ]);
       } finally {
         clearTimeout(timer);
       }
       if (!p) {
-        console.warn(`  ! ${rel}: timed out, keeping previous data`);
-        if (prev) {
-          const repoKey = repoKeyOf(prev.github) || `folder:${prev.id}`;
-          projects.push({ ...prev, repoKey });
-        }
+        const why = timeLeft() <= 0 ? `global deadline ${MAX_SECONDS}s` : 'timed out';
+        console.warn(`  ! ${rel}: ${why}, keeping previous data`);
+        keepPrevious(prev);
         continue;
       }
       projects.push(p);
@@ -732,26 +754,58 @@ async function main() {
     return !IGNORE.has(r.name) && !byRepo.has(key);
   });
   if (missingRemote.length) {
-    console.log(`Discovering ${missingRemote.length} GitHub-only project(s)…`);
-    const rQueue = [...missingRemote];
-    await Promise.all(Array.from({ length: 3 }, async () => {
-      while (rQueue.length) {
-        const repo = rQueue.shift();
-        const key = `${repo.owner.login}/${repo.name}`.toLowerCase();
-        const baseId = slug(repo.name);
-        const prev = prevByRepo.get(key) ?? (!usedIds.has(baseId) ? prevById.get(baseId) : undefined);
-        let id = prev?.id && !usedIds.has(prev.id) ? prev.id : baseId;
-        if (usedIds.has(id)) {
-          let n = 2;
-          while (usedIds.has(`${baseId}-${n}`)) n++;
-          id = `${baseId}-${n}`;
+    if (timeLeft() <= 0) {
+      const kept = [...prevByRepo.values()].filter(
+        (p) => p.folder === '' && !byRepo.has(repoKeyOf(p.github)),
+      );
+      for (const p of kept) byRepo.set(repoKeyOf(p.github), p);
+      console.warn(`  ! Global sync deadline (${MAX_SECONDS}s) reached; kept ${kept.length} GitHub-only project(s) from previous data`);
+    } else {
+      console.log(`Discovering ${missingRemote.length} GitHub-only project(s)…`);
+      const rQueue = [...missingRemote];
+      await Promise.all(Array.from({ length: 3 }, async () => {
+        while (rQueue.length) {
+          if (timeLeft() <= 0) {
+            console.warn(`  ! Global sync deadline (${MAX_SECONDS}s) reached; skipped ${rQueue.length} GitHub-only project(s)`);
+            for (const repo of rQueue) {
+              const key = `${repo.owner.login}/${repo.name}`.toLowerCase();
+              const prev = prevByRepo.get(key);
+              if (prev) byRepo.set(repoKeyOf(prev.github) || key, prev);
+            }
+            rQueue.length = 0;
+            break;
+          }
+          const repo = rQueue.shift();
+          const key = `${repo.owner.login}/${repo.name}`.toLowerCase();
+          const baseId = slug(repo.name);
+          const prev = prevByRepo.get(key) ?? (!usedIds.has(baseId) ? prevById.get(baseId) : undefined);
+          let id = prev?.id && !usedIds.has(prev.id) ? prev.id : baseId;
+          if (usedIds.has(id)) {
+            let n = 2;
+            while (usedIds.has(`${baseId}-${n}`)) n++;
+            id = `${baseId}-${n}`;
+          }
+          usedIds.add(id);
+          let timer;
+          let p;
+          try {
+            p = await Promise.race([
+              buildRemote(repo, prev, id),
+              new Promise((r) => { timer = setTimeout(() => r(null), Math.min(45000, timeLeft())); }),
+            ]);
+          } finally {
+            clearTimeout(timer);
+          }
+          if (!p) {
+            console.warn(`  ! ${key}: timed out, keeping previous data`);
+            if (prev) byRepo.set(repoKeyOf(prev.github) || key, prev);
+            continue;
+          }
+          byRepo.set(p.repoKey, p);
+          console.log(`  ${p.status.padEnd(11)} ${p.name} (GitHub)${p.live ? `  → ${p.live}` : ''}`);
         }
-        usedIds.add(id);
-        const p = await buildRemote(repo, prev, id);
-        byRepo.set(p.repoKey, p);
-        console.log(`  ${p.status.padEnd(11)} ${p.name} (GitHub)${p.live ? `  → ${p.live}` : ''}`);
-      }
-    }));
+      }));
+    }
   }
   clearInterval(keepAlive);
 
