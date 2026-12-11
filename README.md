@@ -48,6 +48,10 @@ npm run sync:offline
 npm run shots      # capture thumbnails/<id>.png via headless Chrome/Edge
 ```
 
+The live scan is bounded by a 240-second deadline by default. Pass
+`--max-seconds=90` (or set `SYNC_MAX_SECONDS`) to change it; projects that do not
+finish keep their previous entry instead of stalling the whole sync.
+
 ## Deploy
 
 GitHub Pages deploys automatically from `main` / `(root)`. Always run `npm run build` after editing `assets/*.css` or `assets/*.js` before committing.
