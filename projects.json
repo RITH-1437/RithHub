@@ -1,24 +1,7 @@
 {
-  "generated": "2026-12-12T02:02:10.433Z",
+  "generated": "2026-12-13T04:29:52.004Z",
   "githubUser": "RITH-1437",
   "projects": [
-    {
-      "id": "fc-codex",
-      "folder": "fc-codex",
-      "name": "Fort Conquer Game",
-      "description": "Fort Conquer multi-lane battle & monster fusion rebuild in TypeScript + Phaser 3",
-      "type": "Frontend",
-      "tech": [
-        "TypeScript",
-        "Vite"
-      ],
-      "github": "https://github.com/RITH-1437/fort-conquer-game",
-      "live": "",
-      "status": "Completed",
-      "thumbnail": "",
-      "updated": "2026-12-12T01:51:08Z",
-      "private": false
-    },
     {
       "id": "rith-1437",
       "folder": "RITH-1437",
@@ -32,41 +15,24 @@
       "live": "https://rith-1437.github.io/RITH-1437/",
       "status": "Live",
       "thumbnail": "thumbnails/rith-1437.png",
-      "updated": "2026-12-12T00:09:56Z",
+      "updated": "2026-12-13T04:15:46Z",
       "private": false
     },
     {
-      "id": "t3",
-      "folder": "t3",
-      "name": "T3",
-      "description": "T3 is a unified AI command center that orchestrates Codex, Claude Code, and Antigravity, creates intelligent shadow clones, enables collaborative agent communication, and…",
-      "type": "Static",
+      "id": "fc-agy",
+      "folder": "fc-agy",
+      "name": "Fort Conquer Game",
+      "description": "Fort Conquer multi-lane battle & monster fusion rebuild in TypeScript + Phaser 3",
+      "type": "Frontend",
       "tech": [
-        "HTML",
-        "CSS",
-        "JavaScript"
+        "TypeScript",
+        "Vite"
       ],
-      "github": "https://github.com/RITH-1437/T3",
-      "live": "",
-      "status": "In progress",
+      "github": "https://github.com/RITH-1437/fort-conquer-game",
+      "live": "https://fort-conquer-game.vercel.app/",
+      "status": "Live",
       "thumbnail": "",
-      "updated": "2026-12-11T11:43:33Z",
-      "private": false
-    },
-    {
-      "id": "rith-ea",
-      "folder": "rith-ea",
-      "name": "Rith Ea",
-      "description": "RITH-EA is a progressive hedge recovery Expert Advisor (independent BUY/SELL lot progression 0.01 > 0.02 > 0.04 ..., capped at 1.50 lots and 10 positions per side, with…",
-      "type": "Python",
-      "tech": [
-        "Python"
-      ],
-      "github": "https://github.com/RITH-1437/rith-ea",
-      "live": "",
-      "status": "In progress",
-      "thumbnail": "",
-      "updated": "2026-12-11T13:57:59+07:00",
+      "updated": "2026-12-12T15:38:43Z",
       "private": false
     },
     {
@@ -84,34 +50,8 @@
       "live": "https://rith-1437.github.io/RithHub/",
       "status": "Live",
       "thumbnail": "thumbnails/rithhub-dashboard.png",
-      "updated": "2026-12-11T09:19:31+07:00",
+      "updated": "2026-12-12T09:15:37+07:00",
       "private": false
-    },
-    {
-      "id": "ccop",
-      "folder": "CCOP",
-      "name": "CCOP",
-      "description": "A web-based platform that centralizes career opportunities in Cambodia, helping students and job seekers discover, bookmark, and apply for jobs, internships…",
-      "type": "Full-stack",
-      "tech": [
-        "React",
-        "Laravel",
-        "TypeScript",
-        "Tailwind",
-        "Vite",
-        "PHP"
-      ],
-      "github": "https://github.com/RITH-1437/CCOP",
-      "live": "https://frontend-pi-sage-42.vercel.app",
-      "status": "In progress",
-      "thumbnail": "",
-      "updated": "2026-12-11T09:17:44+07:00",
-      "private": false,
-      "progress": 68,
-      "pinned": [
-        "progress",
-        "status"
-      ]
     },
     {
       "id": "twintech-twintech",
@@ -163,6 +103,66 @@
       "updated": "2026-12-12T09:12:13+07:00",
       "private": false,
       "progress": 66,
+      "pinned": [
+        "progress",
+        "status"
+      ]
+    },
+    {
+      "id": "t3",
+      "folder": "t3",
+      "name": "T3",
+      "description": "T3 is a unified AI command center that orchestrates Codex, Claude Code, and Antigravity, creates intelligent shadow clones, enables collaborative agent communication, and…",
+      "type": "Static",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript"
+      ],
+      "github": "https://github.com/RITH-1437/T3",
+      "live": "",
+      "status": "In progress",
+      "thumbnail": "",
+      "updated": "2026-12-11T11:43:33Z",
+      "private": false
+    },
+    {
+      "id": "rith-ea",
+      "folder": "rith-ea",
+      "name": "Rith Ea",
+      "description": "RITH-EA is a progressive hedge recovery Expert Advisor (independent BUY/SELL lot progression 0.01 > 0.02 > 0.04 ..., capped at 1.50 lots and 10 positions per side, with…",
+      "type": "Python",
+      "tech": [
+        "Python"
+      ],
+      "github": "https://github.com/RITH-1437/rith-ea",
+      "live": "",
+      "status": "In progress",
+      "thumbnail": "",
+      "updated": "2026-12-11T13:57:59+07:00",
+      "private": false
+    },
+    {
+      "id": "ccop",
+      "folder": "CCOP",
+      "name": "CCOP",
+      "description": "A web-based platform that centralizes career opportunities in Cambodia, helping students and job seekers discover, bookmark, and apply for jobs, internships…",
+      "type": "Full-stack",
+      "tech": [
+        "React",
+        "Laravel",
+        "TypeScript",
+        "Tailwind",
+        "Vite",
+        "PHP"
+      ],
+      "github": "https://github.com/RITH-1437/CCOP",
+      "live": "https://frontend-pi-sage-42.vercel.app",
+      "status": "In progress",
+      "thumbnail": "",
+      "updated": "2026-12-13T11:33:34+07:00",
+      "private": false,
+      "progress": 71,
       "pinned": [
         "progress",
         "status"
