@@ -1,7 +1,60 @@
 {
-  "generated": "2026-12-16T06:23:09.731Z",
+  "generated": "2026-12-17T11:37:15.174Z",
   "githubUser": "RITH-1437",
   "projects": [
+    {
+      "id": "ccop",
+      "folder": "CCOP",
+      "name": "CCOP",
+      "description": "A web-based platform that centralizes career opportunities in Cambodia, helping students and job seekers discover, bookmark, and apply for jobs, internships…",
+      "type": "Full-stack",
+      "tech": [
+        "React",
+        "Laravel",
+        "TypeScript",
+        "Tailwind",
+        "Vite",
+        "PHP"
+      ],
+      "github": "https://github.com/RITH-1437/CCOP",
+      "live": "https://frontend-pi-sage-42.vercel.app",
+      "status": "In progress",
+      "thumbnail": "",
+      "updated": "2026-12-18T05:54:55+07:00",
+      "private": false,
+      "progress": 75,
+      "pinned": [
+        "progress",
+        "status"
+      ]
+    },
+    {
+      "id": "twintech-twintech",
+      "folder": "twintech/TwinTech",
+      "name": "TwinTech",
+      "description": "A modern full-stack computer inventory, repair, and asset management platform built with React, TypeScript, Tailwind CSS, Laravel, and PostgreSQL.",
+      "type": "Full-stack",
+      "tech": [
+        "React",
+        "Laravel",
+        "TypeScript",
+        "Tailwind",
+        "Vite",
+        "PHP",
+        "Docker"
+      ],
+      "github": "https://github.com/RITH-1437/twintech",
+      "live": "",
+      "status": "In progress",
+      "thumbnail": "",
+      "updated": "2026-12-17T18:49:45+07:00",
+      "private": false,
+      "progress": 73,
+      "pinned": [
+        "progress",
+        "status"
+      ]
+    },
     {
       "id": "rith-1437",
       "folder": "RITH-1437",
@@ -35,33 +88,6 @@
       "thumbnail": "thumbnails/rithhub-dashboard.png",
       "updated": "2026-12-16T03:53:42+07:00",
       "private": false
-    },
-    {
-      "id": "twintech-twintech",
-      "folder": "twintech/TwinTech",
-      "name": "TwinTech",
-      "description": "A modern full-stack computer inventory, repair, and asset management platform built with React, TypeScript, Tailwind CSS, Laravel, and PostgreSQL.",
-      "type": "Full-stack",
-      "tech": [
-        "React",
-        "Laravel",
-        "TypeScript",
-        "Tailwind",
-        "Vite",
-        "PHP",
-        "Docker"
-      ],
-      "github": "https://github.com/RITH-1437/twintech",
-      "live": "",
-      "status": "In progress",
-      "thumbnail": "",
-      "updated": "2026-12-16T13:25:23+07:00",
-      "private": false,
-      "progress": 70,
-      "pinned": [
-        "progress",
-        "status"
-      ]
     },
     {
       "id": "rith-ea",
@@ -134,32 +160,6 @@
       "thumbnail": "https://fort-conquer-game.vercel.app/favicon.png",
       "updated": "2026-12-14T18:27:17Z",
       "private": false
-    },
-    {
-      "id": "ccop",
-      "folder": "CCOP",
-      "name": "CCOP",
-      "description": "A web-based platform that centralizes career opportunities in Cambodia, helping students and job seekers discover, bookmark, and apply for jobs, internships…",
-      "type": "Full-stack",
-      "tech": [
-        "React",
-        "Laravel",
-        "TypeScript",
-        "Tailwind",
-        "Vite",
-        "PHP"
-      ],
-      "github": "https://github.com/RITH-1437/CCOP",
-      "live": "https://frontend-pi-sage-42.vercel.app",
-      "status": "In progress",
-      "thumbnail": "",
-      "updated": "2026-12-18T05:54:55+07:00",
-      "private": false,
-      "progress": 75,
-      "pinned": [
-        "progress",
-        "status"
-      ]
     },
     {
       "id": "future-home",
