@@ -1,7 +1,25 @@
 {
-  "generated": "2026-12-17T11:37:15.174Z",
+  "generated": "2026-12-17T23:45:08.399Z",
   "githubUser": "RITH-1437",
   "projects": [
+    {
+      "id": "rithhub-dashboard",
+      "folder": "rithhub-dashboard",
+      "name": "RithHub Dashboard",
+      "description": "This site: a control center for all my projects, generated from my local RithHub folder with npm run sync.",
+      "type": "Static",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript"
+      ],
+      "github": "https://github.com/RITH-1437/RithHub",
+      "live": "https://rith-1437.github.io/RithHub/",
+      "status": "Live",
+      "thumbnail": "thumbnails/rithhub-dashboard.png",
+      "updated": "2026-12-17T23:02:35Z",
+      "private": false
+    },
     {
       "id": "ccop",
       "folder": "CCOP",
@@ -20,7 +38,7 @@
       "live": "https://frontend-pi-sage-42.vercel.app",
       "status": "In progress",
       "thumbnail": "",
-      "updated": "2026-12-18T05:54:55+07:00",
+      "updated": "2026-12-17T23:02:01Z",
       "private": false,
       "progress": 75,
       "pinned": [
@@ -47,7 +65,7 @@
       "live": "",
       "status": "In progress",
       "thumbnail": "",
-      "updated": "2026-12-17T18:49:45+07:00",
+      "updated": "2026-12-17T22:58:03Z",
       "private": false,
       "progress": 73,
       "pinned": [
@@ -68,25 +86,25 @@
       "live": "https://rith-1437.github.io/RITH-1437/",
       "status": "Live",
       "thumbnail": "thumbnails/rith-1437.png",
-      "updated": "2026-12-16T05:50:32Z",
+      "updated": "2026-12-17T17:51:56Z",
       "private": false
     },
     {
-      "id": "rithhub-dashboard",
-      "folder": "rithhub-dashboard",
-      "name": "RithHub Dashboard",
-      "description": "This site: a control center for all my projects, generated from my local RithHub folder with npm run sync.",
+      "id": "t3",
+      "folder": "t3",
+      "name": "T3",
+      "description": "T3 is a unified AI command center that orchestrates Codex, Claude Code, and Antigravity, creates intelligent shadow clones, enables collaborative agent communication, and…",
       "type": "Static",
       "tech": [
         "HTML",
         "CSS",
         "JavaScript"
       ],
-      "github": "https://github.com/RITH-1437/RithHub",
-      "live": "https://rith-1437.github.io/RithHub/",
-      "status": "Live",
-      "thumbnail": "thumbnails/rithhub-dashboard.png",
-      "updated": "2026-12-16T03:53:42+07:00",
+      "github": "https://github.com/RITH-1437/T3",
+      "live": "",
+      "status": "In progress",
+      "thumbnail": "",
+      "updated": "2026-12-17T19:01:21+07:00",
       "private": false
     },
     {
@@ -102,7 +120,26 @@
       "live": "",
       "status": "In progress",
       "thumbnail": "",
-      "updated": "2026-12-16T03:10:43+07:00",
+      "updated": "2026-12-17T03:07:46+07:00",
+      "private": false
+    },
+    {
+      "id": "trading-discipline",
+      "folder": "Trading-discipline",
+      "name": "Trading Discipline",
+      "description": "A minimal, clean trading discipline tracker for manual trading. No automation—just clarity, rules, and focus.",
+      "type": "Frontend",
+      "tech": [
+        "React",
+        "TypeScript",
+        "Tailwind",
+        "Vite"
+      ],
+      "github": "https://github.com/RITH-1437/Trading-discipline",
+      "live": "https://trading-discipline-alpha.vercel.app/",
+      "status": "Live",
+      "thumbnail": "thumbnails/trading-discipline.png",
+      "updated": "2026-12-16T17:13:56+07:00",
       "private": false
     },
     {
@@ -126,27 +163,8 @@
       "private": false
     },
     {
-      "id": "trading-discipline",
-      "folder": "Trading-discipline",
-      "name": "Trading Discipline",
-      "description": "A minimal, clean trading discipline tracker for manual trading. No automation—just clarity, rules, and focus.",
-      "type": "Frontend",
-      "tech": [
-        "React",
-        "TypeScript",
-        "Tailwind",
-        "Vite"
-      ],
-      "github": "https://github.com/RITH-1437/Trading-discipline",
-      "live": "https://trading-discipline-alpha.vercel.app/",
-      "status": "Live",
-      "thumbnail": "thumbnails/trading-discipline.png",
-      "updated": "2026-12-15T01:57:53+07:00",
-      "private": false
-    },
-    {
-      "id": "fc-agy",
-      "folder": "fc-agy",
+      "id": "fort-conquer-game",
+      "folder": "fort-conquer-game",
       "name": "Fort Conquer Game",
       "description": "Fort Conquer multi-lane battle & monster fusion rebuild in TypeScript + Phaser 3",
       "type": "Frontend",
@@ -188,24 +206,6 @@
         "progress",
         "status"
       ]
-    },
-    {
-      "id": "t3",
-      "folder": "t3",
-      "name": "T3",
-      "description": "T3 is a unified AI command center that orchestrates Codex, Claude Code, and Antigravity, creates intelligent shadow clones, enables collaborative agent communication, and…",
-      "type": "Static",
-      "tech": [
-        "HTML",
-        "CSS",
-        "JavaScript"
-      ],
-      "github": "https://github.com/RITH-1437/T3",
-      "live": "",
-      "status": "In progress",
-      "thumbnail": "",
-      "updated": "2026-12-11T11:43:33Z",
-      "private": false
     },
     {
       "id": "userinfobot",
@@ -434,7 +434,7 @@
         "Tailwind"
       ],
       "github": "https://github.com/RITH-1437/rin-nairith-services",
-      "live": "https://rin-nairith-services.vercel.app",
+      "live": "https://2brothers-services.vercel.app",
       "status": "Live",
       "thumbnail": "thumbnails/myservice.png",
       "updated": "2026-12-02T01:13:14+07:00",

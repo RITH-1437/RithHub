@@ -1,5 +1,9 @@
 {
   "root": "..",
   "githubUser": "RITH-1437",
-  "ignore": []
+  "ignore": [
+    "fc-agy",
+    "fc-cc",
+    "fc-codex"
+  ]
 }

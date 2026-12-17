@@ -237,11 +237,24 @@ function shorten(s, max = 170) {
   return s.slice(0, s.lastIndexOf(' ', max)).replace(/[,;:\s]+$/, '') + '…';
 }
 
+// Files with real changes: untracked files plus tracked files whose content differs from HEAD.
+// Line-ending-only differences (CRLF vs LF, common when a Windows checkout is read from WSL)
+// are not changes, so they must not flip a finished project back to "In progress".
+function dirtyCount(dir) {
+  const lines = (out) => (out ?? '').split('\n').filter(Boolean);
+  const untracked = lines(git(dir, 'ls-files', '--others', '--exclude-standard')).length;
+  const changed = lines(git(dir, 'diff', 'HEAD', '--ignore-cr-at-eol', '--numstat')).filter((row) => {
+    const [added, removed] = row.split('\t');
+    return added === '-' || Number(added) + Number(removed) > 0; // '-' = binary change
+  }).length;
+  return untracked + changed;
+}
+
 function gitInfo(dir) {
   if (!exists(path.join(dir, '.git'))) return null;
   const remote = git(dir, 'remote', 'get-url', 'origin');
   const m = remote?.match(/github\.com[/:]([^/]+)\/(.+?)(?:\.git)?\/?$/i);
-  const dirty = (git(dir, 'status', '--porcelain') ?? '').split('\n').filter(Boolean).length;
+  const dirty = dirtyCount(dir);
   const ahead = Number(git(dir, 'rev-list', '--count', '@{u}..HEAD') ?? 0);
   return {
     owner: m?.[1] ?? null,
